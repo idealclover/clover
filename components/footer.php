@@ -43,18 +43,15 @@
     </div>
 </div>
 <footer class="footer bottom" role="contentinfo">
-    <!--置顶按钮-->
-    <a class="turn-up" href="#"><i class="fa fa-rocket" style="height: 30px; width: 30px;"></i></a>
-    <!-- <a class="turn-up" href="#"><i class="fa-moon-o" style="height: 30px; width: 30px;"></i></a> -->
-
-    <div class="dark-mode custom-control custom-switch" style="height: 48px; width: 48px; z-index: 1111;">
-        <label class="dark-mode-label custom-control-label" style="margin: -9px;" for="darkSwitch"><i class="fa fa-moon-o" style="height: 30px; width: 30px;"></i> <input type="checkbox" class="custom-control-input" id="darkSwitch" />
-        </label>
-    </div>
+    <a class="turn-up" href="#top" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg></a>
+    <?php if ($this->getThemeFile() === 'index.php') : ?>
+        <a href="https://github.com/idealclover/Random-Homepage" target="_blank" rel="noreferrer">How this page works.</a><br>
+    <?php else : ?>
     <div class="row justify-content-center" style="margin: 0">
         <div>📝除非特别注明，</div>
         <div>本站所有文章在 <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0</a> 协议下授权</div>
     </div>
+    <?php endif; ?>
     博客主题 <a target="_blank" rel="noreferrer" href="https://github.com/idealclover/Clover">clover</a> 由 <a target="_blank" href="https://idealclover.top">idealclover</a> 用❤制作
     <br />
     &copy; <?php echo date('Y'); ?>
@@ -65,32 +62,37 @@
 
 <?php $this->footer(); ?>
 
+<?php if ($this->getThemeFile() === 'index.php') : ?>
+    <script src="<?php $this->options->themeUrl('assets/scripts/fuckweixin.js'); ?>"></script>
+<?php else : ?>
 <!-- copyright -->
 <?php if (!$this->user->hasLogin()) : ?>
     <script src="<?php $this->options->themeUrl('assets/scripts/copyright.js'); ?>"></script>
 <?php endif; ?>
-<!-- fuckweixin 计划有变，先不fuck了 -->
-<!-- <script src="<?php $this->options->themeUrl('assets/scripts/fuckweixin.js'); ?>"></script> -->
-<?php if ($this->is('page', 'more')) : ?>
-    <script src="<?php $this->options->themeUrl('libs/canvas-nest/canvas-nest.min.js'); ?>"></script>
-<?php endif ?>
-
-<!-- <script src="<?php $this->options->themeUrl('assets/scripts/googletranslate.js'); ?>"></script> -->
 <script crossorigin="anonymous" integrity="sha512-lVcnjCLGjJTaZU55wD7H3f8SJVi6VV5cQRcmGuYcyIY607N/rzZGEl90lNgsiEhKygATryG/i6e5u2moDFs5kQ==" src="https://lib.baomitu.com/vanilla-lazyload/17.3.1/lazyload.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" src="https://lib.baomitu.com/popper.js/1.16.1/umd/popper.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" src="https://lib.baomitu.com/twitter-bootstrap/4.3.1/js/bootstrap.min.js"></script>
-<script crossorigin="anonymous" integrity="sha384-1Jq1gXc0sLyvpP1iLt5QoryVCyJkBLyfNkaeECRYRX4u1Nx7gT547w5/5YZ1b5DG" src="https://lib.baomitu.com/smooth-scroll/16.1.3/smooth-scroll.polyfills.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-Zm+UU4tdcfAm29vg+MTbfu//q5B/lInMbMCr4T8c9rQFyOv6PlfQYpB5wItcXWe7" src="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js"></script>
 <script crossorigin="anonymous" integrity="sha512-tL84mD+FR70jI7X8vYj5AfRqe0EifOaFUapjt1KvDaPLHgTlUZ2gQL/Tzvvn8HXuQm9oHYShJpNFdyJmH2yHrw==" src="https://lib.baomitu.com/highlight.js/10.7.3/highlight.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-HeUHqi0nVsPUm/E0ss7OfnIV/yD96JWB8ehZvUuoVax9DpNHL17jj9pdfXHzqDxm" src="https://lib.baomitu.com/pangu/4.0.7/pangu.min.js"></script>
 <script crossorigin="anonymous" integrity="sha512-PIisRT8mFfdxx99gMs7WAY5Gp+CtjYYxKvF93w8yWAvX548UBNADHu7Qkavgr6yRG+asocqfuk5crjNd5z9s6Q==" src="https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js"></script>
-<script crossorigin="anonymous" integrity="sha384-uQPAXWjjvZGmVjKnobPRQOCEJ0rkCNRXW1GBUsJkjw1w0K7TxLH6Z3zMX7wtx+Lf" src="https://lib.baomitu.com/jquery-migrate/1.4.1/jquery-migrate.min.js"></script>
-<script crossorigin="anonymous" integrity="sha384-bc70Hu1TZ2OROJD7JbkXhiny4jZbnfn6L3lm0mCNi1KD8rRE4S0ixk5tH1yZKDJF" src="https://lib.baomitu.com/jquery-ui-bootstrap/0.5pre/assets/js/jquery-ui-1.10.0.custom.min.js"></script>
 
-<script src="<?php $this->options->themeUrl('assets/scripts/main.js'); ?>"></script>
-<script src="<?php $this->options->themeUrl('libs/mouse-click/mouse-click.js'); ?>"></script>
-<script src="<?php $this->options->themeUrl('libs/tocify/jquery.tocify.min.js'); ?>"></script>
-
+<script src="<?php $this->options->themeUrl('assets/scripts/main.js?v=261213'); ?>"></script>
+<?php endif; ?>
+<script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const addEffect = (url, options = {}) => {
+            const script = document.createElement('script');
+            script.src = url;
+            Object.entries(options).forEach(([key, value]) => script.setAttribute(key, value));
+            document.body.appendChild(script);
+        };
+        addEffect('<?php $this->options->themeUrl('libs/mouse-click/mouse-click.js'); ?>');
+        <?php if (in_array($this->getThemeFile(), ['index.php', 'more.php', '404.php'], true)): ?>
+        addEffect('<?php $this->options->themeUrl('libs/canvas-nest/canvas-nest.min.js'); ?>', { color: '52,143,106', opacity: '.32', count: '44' });
+        <?php endif; ?>
+    }
+</script>
 </body>
 
 </html>

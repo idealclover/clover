@@ -50,17 +50,17 @@
                         </div>
                     <?php else : ?>
                         <div class="reply-info col-sm col-lg-4">
-                            <input class="form-control" type="text" name="author" id="author" placeholder="<?php _e('昵称 *：'); ?>" value="<?php $this->remember('author'); ?>" required="">
+                            <input class="form-control" type="text" name="author" id="author" aria-label="昵称" autocomplete="name" placeholder="<?php _e('昵称 *：'); ?>" value="<?php $this->remember('author'); ?>" required="">
                         </div>
                         <div class="reply-info col-sm col-lg-4">
-                            <input class="form-control" type="email" name="mail" id="mail" placeholder="<?php _e('电邮 *：'); ?>" value="<?php $this->remember('mail'); ?>" <?php if ($this->options->commentsRequireMail) : ?> required<?php endif; ?>>
+                            <input class="form-control" type="email" name="mail" id="mail" aria-label="电邮" autocomplete="email" placeholder="<?php _e('电邮 *：'); ?>" value="<?php $this->remember('mail'); ?>" <?php if ($this->options->commentsRequireMail) : ?> required<?php endif; ?>>
                         </div>
                         <div class="reply-info col-sm col-lg-4">
-                            <input class="form-control" type="url" name="url" id="url" placeholder="<?php _e('http://'); ?>" value="<?php $this->remember('url'); ?>" <?php if ($this->options->commentsRequireURL) : ?> required<?php endif; ?>>
+                            <input class="form-control" type="url" name="url" id="url" aria-label="网站" autocomplete="url" placeholder="<?php _e('http://'); ?>" value="<?php $this->remember('url'); ?>" <?php if ($this->options->commentsRequireURL) : ?> required<?php endif; ?>>
                         </div>
                     <?php endif; ?>
                     <div class="col-12">
-                        <textarea rows="3" id="comment-area" name="text" class="form-control OwO-textarea" id="textarea" placeholder="<?php _e('快来评论吧 (*≧ω≦)ﾉ'); ?>" required=""><?php $this->remember('text'); ?></textarea>
+                        <textarea rows="3" id="comment-area" name="text" class="form-control OwO-textarea" aria-label="评论内容" placeholder="<?php _e('快来评论吧 (*≧ω≦)ﾉ'); ?>" required=""><?php $this->remember('text'); ?></textarea>
                         <div class="OwO"></div>
                         <button type="submit" class="btn btn-dark"><?php _e('写好了~'); ?></button>
                         <span class="cancel-comment-reply col-12">
@@ -78,7 +78,7 @@
 </section>
 <script src="<?php $this->options->themeUrl('libs/OwO/OwO.min.js'); ?>"></script>
 <script>
-    var OwO_demo = new OwO({
+    if (document.querySelector('.OwO') && window.OwO) new OwO({
         logo: 'OωO表情',
         container: document.getElementsByClassName('OwO')[0],
         target: document.getElementsByClassName('OwO-textarea')[0],

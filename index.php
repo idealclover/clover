@@ -1,5 +1,4 @@
 <?php
-
 /**
  * 愿未来能让人有所期待。
  *
@@ -8,113 +7,36 @@
  * @version 0.0.1
  * @link https://idealclover.top
  */
-
-if (!defined('__TYPECHO_ROOT_DIR__')) {
-    exit;
-} ?>
-
-<?php $this->need('components/header.php'); ?>
-<style type="text/css">
-    #body {
-        font-family: COURIER, arial, sans-serif;
-        margin-top: 3.5rem;
-    }
-
-    #title {
-        font-weight: 500;
-        /* margin-top: 3rem; */
-    }
-
-    #head {
-        margin-top: 2rem;
-        font-weight: 500;
-        max-width: 100%;
-        word-wrap: normal;
-        overflow: hidden;
-        height: 3.2rem;
-    }
-
-    #items {
-        color: #737386;
-        font-size: 1.1rem;
-        display: block;
-        margin-top: 1.5rem;
-    }
-
-    #items a {
-        /* text-decoration: underline; */
-        padding-top: 0.5rem;
-        display: inline-block;
-    }
-    a.small {
-        margin-top: 2rem;
-        margin-bottom: 3rem;
-        display: block;
-        color: #737386;
-        /* color: #8C2727; */
-        font-size: 0.9rem;
-        font-family: arial, sans-serif;
-        text-decoration: underline;
-    }
-</style>
-<div class="container d-flex" style="height:100vh;">
-    <div class="row justify-content-center align-self-center m-auto" style="max-width: 100%">
-        <div class="col p-0">
-            <div id="body" class="text-center">
-                <div id="titles">
-                    <h1 id="title"> ... </h1>
-                    <h2 id="head"> ... </h3>
-                </div>
-                <div id="items">
-                    <a class="text-body" href="category/blog/">🔨技术</a> |
-                    <a class="text-body" href="category/testing/">🖥️测评</a> |
-                    <a class="text-body" href="category/thinking/">🤔随想</a> |
-                    <a class="text-body" href="category/life/">😋生活</a> |
-                    <a class="text-body" href="about.html">📖关于</a>
-                </div>
-                <a class="small" rel="noreferrer" target="_blank" href="https://github.com/idealclover/Random-Homepage">How this page works.</a>
-            </div>
-            <footer class="footer bottom" role="contentinfo">
-                <!--置顶按钮-->
-                <a class="turn-up" href="#"><i class="fa fa-rocket" style="height: 30px; width: 30px;"></i></a>
-                <!-- <a class="turn-up" href="#"><i class="fa-moon-o" style="height: 30px; width: 30px;"></i></a> -->
-
-                <div class="dark-mode custom-control custom-switch" style="height: 48px; width: 48px;">
-                    <label class="dark-mode-label custom-control-label" style="margin: -9px;" for="darkSwitch"><i class="fa fa-moon-o" style="height: 30px; width: 30px;"></i> <input type="checkbox" class="custom-control-input" id="darkSwitch" />
-                    </label>
-                </div>
-                📝博客主题 <a target="_blank" rel="noreferrer" href="https://github.com/idealclover/Clover">clover</a> 由 <a target="_blank" href="https://idealclover.top">idealclover</a> 用❤制作
-                <br />
-                &copy; <?php echo date('Y'); ?>
-                <a href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title(); ?></a>.
-                Powered by <a target="_blank" rel="noreferrer" href="http://www.typecho.org">Typecho</a><br />
-                <div id="span_dt_dt"></div>
-                <!-- <div id="span_dt_dt" style="display:none;"></div> -->
-            </footer>
+if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+$this->need('components/header.php');
+$entrances = ['blog' => '技术', 'testing' => '测评', 'thinking' => '随想', 'life' => '生活'];
+?>
+<main id="main" class="portal" data-enter>
+    <section class="identity">
+        <a class="portrait" href="<?php $this->options->index('about.html'); ?>" aria-label="关于翠翠">
+            <img src="<?php $this->options->themeUrl('assets/imgs/portrait.png'); ?>" alt="" width="180" height="180">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="orbit" cx="110" cy="110" r="106" stroke="currentColor" stroke-dasharray="3 6" stroke-width="1.5" fill="none"/>
+                <defs><path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/></defs>
+                <use href="#spark" x="23" y="47"/><use href="#spark" x="187" y="37" fill="#edb948"/>
+                <g transform="translate(181 184) rotate(26)" stroke="white" stroke-width="3" stroke-linejoin="round">
+                    <?php foreach ([0,90,180,270] as $angle): ?><use href="#petal" transform="rotate(<?php echo $angle; ?>)"/><?php endforeach; ?>
+                </g>
+            </svg>
+        </a>
+        <div>
+            <h1><button type="button" class="scramble" id="title" aria-label="idealclover，重播随机文字">idealclover</button></h1>
+            <button type="button" class="scramble" id="head" aria-label="严肃活泼，热忱真诚，重播随机文字">严肃活泼，热忱真诚</button>
+            <a class="about-link" href="<?php $this->options->index('about.html'); ?>">关于我 <span aria-hidden="true">→</span></a>
         </div>
-    </div>
-</div>
-
-
-
-<?php $this->footer(); ?>
-
-<script src="<?php $this->options->themeUrl('assets/scripts/fuckweixin.js'); ?>"></script>
-<script src="https://cdn.jsdelivr.net/gh/idealclover/clover/libs/canvas-nest/canvas-nest.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.3.1/dist/lazyload.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.15.0/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dark-mode-switch@1.0.0/dark-mode-switch.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.0.3/dist/smooth-scroll.polyfills.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.1/dist/jquery.fancybox.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.0.0/build/highlight.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery.cookie@1.4.1/jquery.cookie.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js"></script>
-<script src="<?php $this->options->themeUrl('assets/scripts/main.js'); ?>"></script>
-<script src="<?php $this->options->themeUrl('libs/mouse-click/mouse-click.js'); ?>"></script>
-<script src="<?php $this->options->themeUrl('libs/random-homepage/head.js'); ?>"></script>
-<script src="<?php $this->options->themeUrl('libs/random-homepage/title.js'); ?>"></script>
-</body>
-
-</html>
+    </section>
+    <nav class="doors" aria-label="文章分类">
+        <?php foreach ($entrances as $slug => $label): ?>
+            <a class="door <?php echo $slug; ?>" href="<?php $this->options->index('category/' . $slug . '/'); ?>">
+                <?php echo $label; ?><span class="arrow" aria-hidden="true"></span>
+                <?php require __DIR__ . '/components/landscape.php'; ?>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+</main>
+<?php $this->need('components/footer.php'); ?>

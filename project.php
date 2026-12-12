@@ -10,65 +10,7 @@
     exit;
 } ?>
 <?php $this->need('components/header.php'); ?>
-<link crossorigin="anonymous" integrity="sha384-8xoxfVJMiUy7v9D7CfGGBtdtvdcrmhTy7Ug2EQyhw6rzbwKm8jWmnr3f/zEyauDS" href="https://lib.baomitu.com/fullPage.js/2.9.7/jquery.fullpage.min.css" rel="stylesheet">
-
-<style>
-    .page {
-        margin-top: 7rem;
-        margin-bottom: 5rem;
-    }
-
-    .project-link {
-        color: black;
-    }
-
-    .project-link:hover {
-        color: black;
-        text-decoration: none;
-    }
-
-    [data-theme="dark"] .project-link {
-        color: white;
-    }
-
-    [data-theme="dark"] .project-link:hover {
-        color: white;
-        text-decoration: none;
-    }
-
-    .project-card {
-        width: 16rem;
-        margin: 1rem;
-        border-radius: 8px;
-    }
-
-    .project-card-img {
-        height: 9rem;
-    }
-
-    .project-card-body {
-        padding: 10px 20px;
-    }
-
-    .project-card-title {
-        font-size: 1rem;
-        font-weight: 700;
-    }
-
-    .project-card-content {
-        font-size: 0.9rem;
-    }
-
-    .project-card-category {
-        font-size: 0.8rem;
-        color: grey;
-    }
-
-    .project-card-btn {
-        margin: 0.5rem, 0.2rem;
-    }
-</style>
-<div id="fullpage">
+<main id="main" class="portfolio">
     <div class="section" id="projects">
         <div class="container col-11 page text-center">
             <h1>我的项目</h1>
@@ -76,7 +18,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://nju.app" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/1.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/1.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">南哪课表</div>
                             <div class="card-text project-card-content">简洁无广告的南大专属课表</div>
@@ -88,7 +30,7 @@
                 </a>
                 <a class="project-link" href="https://nju.app" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/2.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/2.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">南哪官网</div>
                             <div class="card-text project-card-content">可轻松配置的 APP 下载页</div>
@@ -100,7 +42,7 @@
                 </a>
                 <a class="project-link" href="https://nju.today" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/3.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/3.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">南哪指南</div>
                             <div class="card-text project-card-content">南京大学常用网址导航</div>
@@ -112,7 +54,7 @@
                 </a>
                 <a class="project-link" href="https://github.com/idealclover/NJU-Review-Materials" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/6.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/6.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">南哪复习资料</div>
                             <div class="card-text project-card-content">南京大学课程资料汇总</div>
@@ -127,7 +69,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://github.com/idealclover/Wear-A-Mask" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/4.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/4.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">我要戴口罩</div>
                             <div class="card-text project-card-content">为头像添加口罩</div>
@@ -139,7 +81,7 @@
                 </a>
                 <a class="project-link" href="https://github.com/idealclover/Wear-Bachelor-Cap" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/5.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/5.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">毕业帽头像生成</div>
                             <div class="card-text project-card-content">为头像添加毕业帽</div>
@@ -154,7 +96,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://github.com/idealclover/UniTypecho" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/15.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/15.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">UniTypecho</div>
                             <div class="card-text project-card-content">多平台 Typecho 解决方案</div>
@@ -166,7 +108,7 @@
                 </a>
                 <a class="project-link" href="https://github.com/idealclover/GitHub-Star-Counter" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/9.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/9.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">GitHub Star Counter</div>
                             <div class="card-text project-card-content">统计 GitHub 用户的总 stars</div>
@@ -178,7 +120,7 @@
                 </a>
                 <a class="project-link" href="https://blogroll.icl.moe/" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/10.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/10.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">友链屋</div>
                             <div class="card-text project-card-content">聚合友链文章统一展示</div>
@@ -190,7 +132,7 @@
                 </a>
                 <a class="project-link" href="https://donate.idealclover.cn/#" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/11.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/11.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">Merger-Plus</div>
                             <div class="card-text project-card-content">轻松配置的个人打赏页</div>
@@ -205,7 +147,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://github.com/idealclover/Easy-to-RSS" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/7.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/7.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">Easy to RSS</div>
                             <div class="card-text project-card-content">获取网页 RSS 的浏览器扩展</div>
@@ -217,7 +159,7 @@
                 </a>
                 <a class="project-link" href="https://github.com/idealclover/Wear-A-Mask" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/8.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/8.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">RSSHub</div>
                             <div class="card-text project-card-content">最知名的 RSS 生成器</div>
@@ -232,7 +174,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://space.bilibili.com/573959614" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/14.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/14.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">瓦莱塔学会</div>
                             <div class="card-text project-card-content">主导使用vika、机器人内部管理</div>
@@ -244,7 +186,7 @@
                 </a>
                 <a class="project-link" href="https://www.ceobecanteen.top/" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/12.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/12.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">小刻食堂</div>
                             <div class="card-text project-card-content">明日方舟通知速递</div>
@@ -265,7 +207,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://www.bilibili.com/video/BV1XA4y1Z74C" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/50.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/50.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【沨漪】我没有歌能给你听</div>
                             <div class="card-text project-card-content"></div>
@@ -277,7 +219,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1P94y1S7oX" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/51.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/51.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【沨漪】时光盲盒</div>
                             <div class="card-text project-card-content"></div>
@@ -290,7 +232,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1BF411L7AH" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/52.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/52.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【青溯】我从人间走过</div>
                             <div class="card-text project-card-content"></div>
@@ -303,7 +245,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1DS4y1A7a4" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/53.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/53.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【星尘inf&青溯】寻遍星空</div>
                             <div class="card-text project-card-content"></div>
@@ -316,7 +258,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1dY4y1p7EB" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/54.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/54.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【青溯&星尘Inf】社畜烧酒</div>
                             <div class="card-text project-card-content"></div>
@@ -329,7 +271,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1U4411J7Vh" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/55.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/55.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">【乐正绫】致十年后的我</div>
                             <div class="card-text project-card-content"></div>
@@ -344,7 +286,7 @@
             <div class="row justify-content-center">
                 <a class="project-link" href="https://www.bilibili.com/video/BV1M4411S7HF" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/60.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/60.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">City of Stars</div>
                             <div class="card-text project-card-content"></div>
@@ -355,7 +297,7 @@
                 </a>
                 <a class="project-link" href="https://www.bilibili.com/video/BV1Bt411V7SM" target="_blank">
                     <div class="card project-card">
-                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/61.jpg" alt="Card image cap">
+                        <img class="card-img-top project-card-img" src="https://image.idealclover.cn/blog/assets/projects/61.jpg" loading="lazy" alt="">
                         <div class="card-body project-card-body">
                             <div class="project-card-title">The Truth That You Leave</div>
                             <div class="card-text project-card-content"></div>
@@ -367,29 +309,5 @@
             </div>
         </div>
     </div>
-    <!--<div class="section">
-        <div class="container col-11 page text-center">
-            <h1>我的博客</h1>
-            <h2>技术杂谈</h2>
-            <h2>思考随想</h2>
-            <h2>产品测评</h2>
-            <h2>生活记录</h2>
-        </div>
-    </div> -->
-    <div class="section">
-        <div class="container col-11 page text-center">
-            <h1>TODO</h1>
-            <h2>持续完善中</h2>
-        </div>
-    </div>
-</div>
-<script crossorigin="anonymous" integrity="sha384-pP6wFQE7rEHgFAmB1ihkqZ1tBSU1jmhoR3Nl48A2KuTT4HW4HJzE/wTsj9j0zWgD" src="https://lib.baomitu.com/fullPage.js/2.9.7/jquery.fullpage.min.js"></script>
-<script crossorigin="anonymous" integrity="sha384-krqJkPFlNyMkqQDqA32hfnv/LIvEAizr7oyg2uormat8WGM12CMiaxhHKMArgPiI" src="https://lib.baomitu.com/fullPage.js/2.9.7/vendors/scrolloverflow.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('#fullpage').fullpage({
-            scrollOverflow: true
-        });
-    });
-</script>
+</main>
 <?php $this->need('components/footer.php'); ?>

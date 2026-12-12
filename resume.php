@@ -142,7 +142,7 @@
                     <li class="project_listitem">遵循 MIT 开源协议，代码全部公开于 GitHub，已获得 380+ stars；</li>
                 </ul>
                 <div class="row">
-                    <div class="project_value col-6">GitHub @idealclover <a href="/projects.html" rel="noreferrer" target="_blank">详细项目列表</a></div>
+                    <div class="project_value col-6">GitHub @idealclover <a href="<?php $this->options->index('projects.html'); ?>" rel="noreferrer" target="_blank">详细项目列表</a></div>
                     <div class="project_time col-6">2016.08 - 至今</div>
                 </div>
                 <ul class="project_list">

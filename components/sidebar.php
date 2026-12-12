@@ -131,257 +131,54 @@ $subs = array(
     ),
 )
 ?>
-<div class="col-12 col-lg-4">
-    <!-- <div id="google_translate_element"></div> -->
-    <div class="card">
-        <div class="card-header">
-            <div class="widget-title"><?php _e("🤔关于我") ?></div>
+<aside class="col-12 col-lg-4 sidebar" aria-label="博客侧栏">
+    <form class="search-box" action="<?php $this->options->siteUrl(); ?>" method="get" role="search">
+        <input name="s" type="search" aria-label="搜索文章" placeholder="搜博客" required>
+        <button type="submit" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    </form>
+    <button type="button" class="quick-search search-form-input" hidden>搜博客 <i aria-hidden="true" class="fa fa-search"></i></button>
+    <section class="author-box">
+        <a href="<?php $this->options->index('about.html'); ?>" class="author-intro">
+            <img src="<?php $this->options->themeUrl('assets/imgs/portrait.png'); ?>" width="58" height="58" alt="">
+            <span><strong>翠翠 idealclover</strong>严肃活泼，热忱真诚</span>
+        </a>
+        <div class="contact">
+            <?php foreach ([
+                'mail' => 'mailto:idealclover@163.com',
+                'QQ' => 'http://wpa.qq.com/msgrd?v=3&uin=1455169173&site=qq&menu=yes',
+                'telegram' => 'https://t.me/idealclover', 'twitter' => 'https://twitter.com/idealclover',
+                'weibo' => 'https://weibo.com/idealclover'
+            ] as $icon => $href): ?>
+            <a href="<?php echo htmlspecialchars($href); ?>" rel="noreferrer" target="_blank"><img alt="<?php echo ucfirst($icon); ?>" width="30" height="30" loading="lazy" src="<?php $this->options->themeUrl('assets/icons/' . $icon . '.png'); ?>"></a>
+            <?php endforeach; ?>
         </div>
-        <div class="card-body">
-            <div class="intro">
-                <?php _e("翠翠 idealclover") ?><br />
-                <?php _e("Product Manager @ByteDance") ?><br />
-                <?php _e("南京大学 2016 级本科生") ?><br />
-            </div>
-            <style>
-                .shields a:hover {
-                    text-decoration: none;
-                }
-
-                .shield-item {
-                    border-style: solid;
-                    border-radius: .25rem;
-                    border-width: 2px;
-                    display: flex;
-                    align-items: center;
-                    padding-left: .5rem;
-                    margin: .5rem 0;
-                }
-
-                .shield-name {
-                    overflow: hidden;
-                    white-space: nowrap;
-                    text-overflow: ellipsis;
-                }
-
-                .shield-number {
-                    /* padding-bottom: .25rem; */
-                    text-align: right;
-                    padding: .25rem .5rem;
-                    text-overflow: hidden;
-                    color: #FFF;
-                }
-            </style>
-            <div class="shields">
-                <?php foreach ($info as $i) : ?>
-                    <a href="<?php echo $i['href']; ?>" target="_blank" rel="noopener noreferrer" title="<?php echo $i['desc']; ?>">
-                        <div class="shield-item" data-url="<?php echo $i['url']; ?>" data-query="<?php echo $i['query']; ?>" data-id="<?php echo $i['id']; ?>" style="border-color: <?php echo $i['color']; ?>;">
-                            <?php echo $i['icon']; ?>
-                            <div class="col-7" class="shield-name" style="color: <?php echo $i['color']; ?>;"><?php echo $i['name']; ?></div>
-                            <div class="col align-self-end shield-number" id="shield-number-<?php echo $i['id']; ?>" style="background-color: <?php echo $i['color']; ?>;">...</div>
-                        </div>
-                    </a>
-                <?php endforeach; ?>
-            </div>
-            <div class="contact">
-                <a href="http://wpa.qq.com/msgrd?v=3&uin=1455169173&site=qq&menu=yes" rel="noreferrer" style="text-decoration: none" target="_blank" title="QQ: 1455169173">
-                    <img alt="QQ: 1455169173" width="40px" class="lazy" data-src="https://image.idealclover.cn/blog/assets/icons/QQ.png">
-                </a>
-                <a href="http://t.me/idealclover" rel="noreferrer" style="text-decoration: none" target="_blank" title="Telegram: @idealclover">
-                    <img alt="Telegram: @idealclover" width="40px" class="lazy" data-src="https://image.idealclover.cn/blog/assets/icons/telegram.png">
-                </a>
-                <a href="mailto:idealclover@163.com" rel="noreferrer" style="text-decoration: none" target="_blank" title="Email: idealclover@163.com">
-                    <img alt="Email: idealclover@163.com" width="40px" class="lazy" data-src="https://image.idealclover.cn/blog/assets/icons/mail.png">
-                </a>
-                <a href="https://twitter.com/idealclover" rel="noreferrer" style="text-decoration: none" target="_blank" title="Twitter: @idealclover">
-                    <img alt="Twitter: @idealclover" width="40px" class="lazy" data-src="https://image.idealclover.cn/blog/assets/icons/twitter.png">
-                </a>
-                <a href="https://weibo.com/idealclover" rel="noreferrer" style="text-decoration: none" target="_blank" title="Weibo: @不蠢会死的某翠">
-                    <img alt="Weibo: @不蠢会死的某翠" width="40px" class="lazy" data-src="https://image.idealclover.cn/blog/assets/icons/weibo.png">
-                </a>
-            </div>
-            <!-- <button type="button" class="btn btn-outline-dark btn-sm" style="margin-top: .5rem;" data-toggle="popover" data-placement="top" data-html="true" data-content='
-                <a href="<?php $this->options->themeUrl('assets/gpg.txt'); ?>" target="_blank" class="btn btn-outline-dark btn-sm btn-block"><i class="fa fa-cloud-download" aria-hidden="true"></i> 下载</a>
-				或者通过联系方式交换你的公钥<br />
-				指纹:<code> 1214 A7DF 781D A437 041F 586E 6BDC AEEE FE3B 6493</code>
-            </div>'><i class="fa fa-key"></i> GPG Key</button> -->
-            <a href="<?php $this->options->siteUrl(); ?>index.php/about.html" style="margin-top: .5rem;" target="_blank" role="button" class="btn btn-outline-dark btn-sm"><i class="fa fa-street-view"></i> <?php _e("了解更多") ?> <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-    </div>
-    <div class="card">
-        <div class="card-header">
-            <div class="widget-title"><?php _e("🏠关于博客") ?></div>
-        </div>
-        <div class="card-body">
-            <div class="intro">
-                <?php _e("基于 Typecho 博客框架") ?><br />
-                <?php _e("使用个人的") ?> <a style="text-decoration: underline" rel="noreferrer" href="https://github.com/idealclover/clover" target="_blank">clover</a> <a rel="noreferrer" href="https://github.com/idealclover/clover" rel="noreferrer" target="_blank"><img alt="clover" class="lazy" data-src="https://img.shields.io/github/stars/idealclover/clover.svg?style=social" /></a> <?php _e("主题") ?><br />
-            </div>
-            <!-- Begin Mailchimp Signup Form -->
-            <!-- <link href="//cdn-images.mailchimp.com/embedcode/horizontal-slim-10_7.css" rel="stylesheet" type="text/css"> -->
-            <style type="text/css">
-                /* #mc_embed_signup {
-                    background: #fff;
-                    clear: left;
-                    font: 14px Helvetica, Arial, sans-serif;
-                    width: 100%;
-                } */
-            </style>
-            <!-- <div id="mc_embed_signup">
-                <form action="https://live.us3.list-manage.com/subscribe/post?u=bbfbc23183002c44e5e2d249f&amp;id=91999b8e42" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-                    <div id="mc_embed_signup_scroll">
-                        <input type="email" value="" name="EMAIL" class="email" id="mce-EMAIL" placeholder="email address" required>
-                        <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_bbfbc23183002c44e5e2d249f_91999b8e42" tabindex="-1" value=""></div>
-                        <div class="clear"><input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe" class="button"></div>
-                    </div>
-                </form>
-            </div> -->
-            <!--End mc_embed_signup-->
-            <div class="shields">
-                <?php foreach ($subs as $i) : ?>
-                    <a href="<?php echo $i['href']; ?>" target="_blank" rel="noopener noreferrer" title="<?php echo $i['desc']; ?>">
-                        <div class="shield-item" data-url="<?php echo $i['url']; ?>" data-query="<?php echo $i['query']; ?>" data-id="<?php echo $i['id']; ?>" style="border-color: <?php echo $i['color']; ?>;">
-                            <?php echo $i['icon']; ?>
-                            <div class="col-7 shield-name" style="color: <?php echo $i['color']; ?>;"><?php echo $i['name']; ?></div>
-                            <div class="col align-self-end shield-number" id="shield-number-<?php echo $i['id']; ?>" style="background-color: <?php echo $i['color']; ?>;">...</div>
-                        </div>
-                    </a>
-                <?php endforeach; ?>
-                <!-- <div class="more">
-                <a href="https://idealclover.top/feed" target="_blank" rel="noreferrer" role="button" class="btn btn-outline-dark btn-sm"><i class="fa fa-rss" aria-hidden="true"></i> <?php _e("RSS 订阅") ?></a>
-                <a href="https://mailchi.mp/7f28311041bc/idealclover" rel="noreferrer" target="_blank" role="button" class="btn btn-outline-dark btn-sm"><i class="fa fa-envelope" aria-hidden="true"></i> <?php _e("Email 订阅") ?></a>
-                <a href="https://t.me/idealcloverchannel" target="_blank" rel="noreferrer" role="button" class="btn btn-outline-dark btn-sm"><i class="fa fa-telegram" aria-hidden="true"></i> <?php _e("Telegram 频道订阅") ?></a>
-                <a href="https://cdn.idealclover.cn/Projects/idealclover/idealclover.apk" rel="noreferrer" target="_blank" role="button" class="btn btn-outline-dark btn-sm"><i class="fa fa-android" aria-hidden="true"></i> <?php _e("下载 Android APP") ?></a>
-            </div> -->
-                <div class="more" style="margin-top:0.5rem">
-                    <div id="webpushr-subscription-button" data-size="small" data-button-text="浏览器通知订阅(beta)" data-subscriber-count-text="位用户正在订阅中" data-background-color="#7b8a8b"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="sidebar-sticky-top" style="top: 100px;">
-        <div class="card" style="display:none;">
-            <div class="card-header">
-                <div class="widget-title">
-                    <?php _e("📇目录") ?>
-                </div>
-            </div>
-            <div class="card-body" style="padding: 0">
-                <div id="toc"></div>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-header">
-                <div class="widget-title av-link search-form-input">
-                    <?php _e("🔎搜博客") ?>
-                </div>
-            </div>
-        </div>
-        <!-- <div class="card">
-            <div class="card-header">
-                <div class="widget-title"><?php _e("💾博客小程序") ?></div>
-            </div>
-            <div class="card-body"> -->
-                <img alt="博客小程序" src="https://image.idealclover.cn/blog/assets/qrcode.png" />
-            <!-- </div>
-        </div> -->
-        <!-- <div class="card">
-            <div class="card-header">
-                <div class="widget-title">
-                    <?php _e("😷疫情地图") ?>
-                </div>
-            </div>
-            <div class="card-body">
-                <iframe title="疫情地图" class="lazy" data-src="https://map.icl.moe" height="450" frameborder="no" border="0" width="100%"> </iframe>
-            </div>
-        </div> -->
-        <div class="card">
-            <div class="card-header">
-                <div class="widget-title"><?php _e("💸支持我") ?></div>
-            </div>
-            <div class="card-body">
-                <!-- <a href="https://donate.idealclover.cn" rel="noreferrer" target="_blank">
-                    <img alt="支持我" src="https://image.idealclover.cn/blog/assets/donateqr.png"></img>
-                </a>
-                <hr /> -->
-                <a class="btn btn-outline-dark btn-block" href="https://donate.idealclover.cn" rel="noreferrer" target="_blank" role="button"><i class="fa fa-flash" aria-hidden="true"></i> <b>捐赠网站</b></a>
-                <a class="btn btn-outline-dark btn-block" href="https://afdian.net/@idealclover" rel="noreferrer" target="_blank" role="button"><i class="fa fa-flash" aria-hidden="true"></i> 爱发电</a>
-                <a class="btn btn-outline-dark btn-block" href="https://www.patreon.com/idealclover" rel="noreferrer" target="_blank" role="button"><i class="fa fa-flash" aria-hidden="true"></i> Patreon</a>
-            </div>
-        </div>
-    </div>
-    <style>
-        #toc {
-            /* border-bottom: 1px solid #ddd;
-            border-bottom-right-radius: 4px;
-            border-bottom-left-radius: 4px; */
-        }
-
-        .post-nav .nav-heading {
-            border: none;
-            cursor: pointer;
-            padding: 8px 12px 8px 18px;
-            font-size: 16px;
-        }
-
-        .tocify {
-            width: 100%;
-            /* max-height: 90%; */
-            overflow: auto;
-        }
-
-        .tocify li {
-            border-bottom: 0.5px solid rgba(0, 0, 0, .125);
-            /* border-bottom: none; */
-            -webkit-transition: all 0.2s ease;
-            transition: all 0.2s ease;
-        }
-
-        .tocify a {
-            display: block;
-        }
-
-        .tocify a:active,
-        .tocify a:focus {
-            background-color: transparent;
-        }
-
-        .tocify .active {
-            background-color: #f3f3f3;
-        }
-
-        [data-theme="dark"] .tocify .active {
-            background-color: #7e8a8b;
-        }
-
-        .tocify li,
-        .tocify ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            line-height: 40px;
-            min-width: 100%;
-        }
-
-        .tocify-header {
-            text-indent: 1.25rem;
-        }
-
-        .tocify-subheader {
-            text-indent: 2.5rem;
-            display: none;
-        }
-
-        .tocify-subheader li {
-            font-size: 12px;
-        }
-
-        .tocify-subheader .tocify-subheader {
-            text-indent: 36px;
-        }
-
-        .tocify-subheader .tocify-subheader .tocify-subheader {
-            text-indent: 54px;
-        }
-    </style>
-    <!-- end #sidebar -->
+        <details class="elsewhere">
+            <summary>关于我</summary>
+            <p>Product Manager @ByteDance<br>南京大学 2016 级本科生</p>
+            <a href="<?php $this->options->index('about.html'); ?>">了解更多 →</a>
+        </details>
+    </section>
+    <?php foreach (['订阅博客' => $subs, '关注翠翠' => $info] as $label => $links): ?>
+        <details class="network" <?php if ($label === '订阅博客') echo 'open'; ?>>
+            <summary><?php echo $label; ?></summary>
+            <?php foreach ($links as $i): ?>
+            <a class="shield-item" href="<?php echo $i['href']; ?>" target="_blank" rel="noopener noreferrer" data-url="<?php echo htmlspecialchars($i['url']); ?>" data-query="<?php echo $i['query']; ?>">
+                <?php echo $i['icon'], $i['name']; ?><span class="shield-number"></span>
+            </a>
+            <?php endforeach; ?>
+        </details>
+    <?php endforeach; ?>
+    <details class="network">
+        <summary>支持我</summary>
+        <a href="https://donate.idealclover.cn" rel="noreferrer" target="_blank">捐赠网站</a>
+        <a href="https://afdian.net/@idealclover" rel="noreferrer" target="_blank">爱发电</a>
+        <a href="https://www.patreon.com/idealclover" rel="noreferrer" target="_blank">Patreon</a>
+    </details>
+    <details class="network">
+        <summary>关于博客</summary>
+        <p>基于 Typecho 博客框架<br>使用个人的 <a href="https://github.com/idealclover/clover" target="_blank" rel="noreferrer">clover 主题 <img alt="GitHub stars" loading="lazy" src="https://img.shields.io/github/stars/idealclover/clover.svg?style=social"></a></p>
+        <div id="webpushr-subscription-button" data-size="small" data-button-text="浏览器通知订阅(beta)" data-subscriber-count-text="位用户正在订阅中" data-background-color="#7b8a8b"></div>
+        <img alt="博客小程序" loading="lazy" src="https://image.idealclover.cn/blog/assets/qrcode.png">
+    </details>
+    <nav id="toc" aria-label="文章目录" hidden></nav>
+</aside>
