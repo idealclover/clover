@@ -12,55 +12,6 @@
 <?php $this->need('components/header.php'); ?>
 
 <style>
-    .linklist {
-        /* justify-content: center; */
-    }
-
-    .linkcard {
-        position: relative;
-        margin-bottom: .75rem;
-        display: inline-block;
-        overflow: hidden;
-        border-radius: .25rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-top: .5rem;
-        padding-bottom: .5rem;
-        --tw-space-x-reverse: 0;
-        margin-right: calc(.75rem * var(--tw-space-x-reverse));
-        margin-left: calc(.75rem * calc(1 - var(--tw-space-x-reverse)));
-        border-width: 1px;
-        border-style: solid;
-        /* width: 20vh; */
-    }
-
-    .linkcard:hover {
-        background-color: #7e8a8b;
-        color: #FFF !important;
-    }
-
-    .linkimg {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        height: 3rem;
-        width: 3rem;
-        --tw-translate-x: 0;
-        --tw-translate-y: 0;
-        --tw-skew-x: 0;
-        --tw-skew-y: 0;
-        --tw-scale-x: 1;
-        --tw-scale-y: 1;
-        transform: translateX(var(--tw-translate-x)) translateY(var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-        --tw-rotate: 12deg;
-        border-radius: .75rem;
-    }
-
-    .linktitle {
-        margin-left: 3rem;
-    }
-
     .loading {
         width: 150px;
         height: 15px;
@@ -169,62 +120,39 @@
 </div><!-- end #main-->
 <?php $this->need('components/footer.php'); ?>
 <script>
-    // 随机排序
-    function shuffle(array) {
-        let currentIndex = array.length;
-
-        // While there remain elements to shuffle...
-        while (currentIndex != 0) {
-
-            // Pick a remaining element...
-            let randomIndex = Math.floor(Math.random() * currentIndex);
-            currentIndex--;
-
-            // And swap it with the current element.
-            [array[currentIndex], array[randomIndex]] = [
-            array[randomIndex], array[currentIndex]];
-        }
-    }
-
-    // 获取友链
-    $.getJSON("https://idealclover.cn/linkList.json", function(data) {
-        // for(item in data[])
-        $(".linklist").each(function(i, e) {
-            const classify = e.getAttribute("data-classify");
-            const status = e.getAttribute("data-status");
-            let items = [];
-
-            if (classify == null && status == null) {
-                return;
-            } else if (classify == null) {
-                for (let i in data) {
-                    items = items.concat(data[i][status]);
-                }
-            } else if (status == null) {
-                for (let i in data[classify]) {
-                    items = items.concat(data[classify][i]);
-                }
-            } else {
-                items = data[classify][status];
+    $.getJSON("https://idealclover.cn/linkList.json", data => {
+        document.querySelectorAll('.linklist').forEach(list => {
+            const { classify, status } = list.dataset;
+            const groups = classify ? [data[classify]] : Object.values(data);
+            const items = groups.flatMap(group => status ? group[status] : Object.values(group).flat());
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [items[i], items[j]] = [items[j], items[i]];
             }
-            shuffle(items);
-            let innerHTML = "";
+            list.replaceChildren();
             for (const item of items) {
-                if (item["title"] == "idealclover") continue;
-                innerHTML +=
-                    '<a href="' +
-                    item["htmlUrl"] +
-                    '" class="text-dark" target="_blank" title="' +
-                    item["description"] +
-                    '"><div class="linkcard"><img class="linkimg" src="' +
-                    item["avatarUrl"] +
-                    '" href="' +
-                    item["htmlUrl"] +
-                    '" onerror="this.src=&quot;https://image.idealclover.cn/blog/assets/default.jpg&quot;" referrerpolicy="no-referrer"><div class="linktitle">' +
-                    item["title"] +
-                    "</div></div></a>";
+                if (!item || item.title === 'idealclover') continue;
+                const link = document.createElement('a');
+                link.href = item.htmlUrl;
+                if (!['http:', 'https:'].includes(link.protocol)) continue;
+                link.className = 'text-dark';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.title = item.description || '';
+                const card = document.createElement('span');
+                card.className = 'linkcard';
+                const avatar = new Image(36, 36);
+                avatar.className = 'linkimg';
+                avatar.alt = '';
+                avatar.loading = 'lazy';
+                avatar.referrerPolicy = 'no-referrer';
+                const fallback = '<?php $this->options->themeUrl('assets/imgs/default.jpg'); ?>';
+                avatar.addEventListener('error', () => { avatar.src = fallback; }, { once: true });
+                avatar.src = item.avatarUrl || fallback;
+                card.append(avatar, item.title);
+                link.append(card);
+                list.append(link);
             }
-            e.innerHTML = innerHTML;
         });
     });
 </script>

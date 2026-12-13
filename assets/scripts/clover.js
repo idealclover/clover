@@ -77,6 +77,130 @@
     requestAnimationFrame(frame);
   }
 
+  function initSidebar(side) {
+    const toggle = $('.sidebar-toggle');
+    if (!side || !toggle) return;
+    const row = side.parentElement;
+    toggle.hidden = false;
+    toggle.onclick = () => {
+      const body = content || row.firstElementChild;
+      const anchor = Array.from(body.children).find(el => el.getBoundingClientRect().bottom >= 88) || $('.post-near') || body;
+      const before = anchor.getBoundingClientRect().top;
+      const closed = row.classList.toggle('sidebar-closed');
+      toggle.setAttribute('aria-expanded', String(!closed));
+      toggle.title = closed ? '展开侧栏' : '收起侧栏';
+      toggle.setAttribute('aria-label', toggle.title);
+      window.scrollBy({top: anchor.getBoundingClientRect().top - before, behavior: 'instant'});
+      update();
+      if (!closed) follow();
+    };
+    const content = $('.single-post .post-content');
+    const toc = $('#toc');
+    const narrow = matchMedia('(max-width:991px)');
+    const progress = $('.read-progress');
+    const headings = Array.from(content?.querySelectorAll('h2,h3') || []);
+    const groups = [];
+    const details = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = '文章目录';
+    details.append(label);
+    let parent;
+    const entries = headings.map((heading, i) => {
+      const target = heading.querySelector('a[id]') || heading;
+      if (!target.id) target.id = `section-${i + 1}`;
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(target.id);
+      link.textContent = heading.textContent.trim();
+      link.onclick = () => { if (narrow.matches) details.open = false; };
+      if (heading.localName === 'h3' && parent) {
+        if (!parent.children) {
+          const children = document.createElement('div');
+          children.id = `toc-children-${i}`;
+          children.className = 'toc-children';
+          children.hidden = true;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', `${parent.link.textContent} 子目录`);
+          button.setAttribute('aria-controls', children.id);
+          button.setAttribute('aria-expanded', 'false');
+          parent.row.append(button);
+          details.append(children);
+          parent.children = children;
+          parent.expand = open => {
+            children.hidden = !open;
+            button.setAttribute('aria-expanded', String(open));
+          };
+          const group = parent;
+          groups.push(group);
+          button.onclick = () => group.expand(children.hidden);
+        }
+        parent.children.append(link);
+        return { link, group: parent };
+      }
+      const row = document.createElement('div');
+      row.className = 'toc-row';
+      row.append(link);
+      details.append(row);
+      const group = { link, row };
+      if (heading.localName === 'h2') parent = group;
+      return { link, group };
+    });
+
+    let active;
+    let atEnd = false;
+    function follow() {
+      if (narrow.matches || !details.open || !active || !side.clientHeight) return;
+      const link = active.link.getBoundingClientRect();
+      const rail = side.getBoundingClientRect();
+      const top = rail.top + label.offsetHeight + 12;
+      const bottom = rail.bottom - 12;
+      const delta = link.top < top ? link.top - top : Math.max(0, link.bottom - bottom);
+      if (delta) side.scrollBy({ top: delta, behavior: motion.matches ? 'instant' : 'smooth' });
+    }
+    function update() {
+      if (progress && content) {
+        const rect = content.getBoundingClientRect();
+        const ratio = (innerHeight - rect.top) / Math.max(1, rect.height);
+        progress.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+      }
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let i = headings.length - 1;
+      if (!end) while (i > 0 && headings[i].getBoundingClientRect().top > 130) i--;
+      const next = entries[i];
+      if (active !== next) {
+        if (active?.group !== next.group) {
+          groups.forEach(group => group.expand(group === next.group));
+        }
+        active?.link.removeAttribute('aria-current');
+        active = next;
+        active.link.setAttribute('aria-current', 'location');
+        follow();
+      }
+      if (end && !atEnd && !narrow.matches) {
+        side.scrollTo({ top: side.scrollHeight, behavior: motion.matches ? 'instant' : 'smooth' });
+      } else if (!end && atEnd) follow();
+      atEnd = end;
+    }
+    function place() {
+      if (entries.length) {
+        if (narrow.matches) content.before(toc);
+        else side.prepend(toc);
+        details.open = !narrow.matches;
+      }
+      update();
+    }
+    if (entries.length) {
+      toc.append(details);
+      toc.hidden = false;
+      details.addEventListener('toggle', follow);
+    }
+    watch(narrow, place);
+    place();
+    addEventListener('scroll', update, {passive:true});
+    addEventListener('resize', update);
+    addEventListener('load', update);
+  }
+
   function initReading() {
     const code = $('#wechat-mini');
     const trigger = $('[aria-controls="wechat-mini"]');
@@ -103,57 +227,11 @@
       $('.ins-search-container').setAttribute('aria-label','搜博客');
       search.hidden = false;
     }
-    const toc = $('#toc');
-    const content = $('.single-post .post-content');
-    const progress = $('.read-progress');
-    const headings = content && toc ? Array.from(content.querySelectorAll('h2,h3')) : [];
-    const links = headings.map((el, i) => {
-      const target = el.querySelector('a[id]') || el;
-      if (!target.id) target.id = `section-${i + 1}`;
-      const link = document.createElement('a');
-      link.href = '#' + encodeURIComponent(target.id);
-      link.textContent = el.textContent;
-      link.className = el.localName;
-      link.onclick = () => { if (matchMedia('(max-width:991px)').matches) toc.querySelector('details').open = false; };
-      return link;
+    initSidebar($('.sidebar'));
+    document.querySelectorAll('.post-content a[href="https://idealclover.top/feed"],.post-content a[href="/feed"]').forEach(link => {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
     });
-    if (links.length) {
-      const details = document.createElement('details');
-      const label = document.createElement('summary');
-      label.textContent = '文章目录';
-      details.append(label, ...links);
-      toc.append(details);
-      toc.hidden = false;
-      const side = toc.parentElement;
-      const narrow = matchMedia('(max-width:991px)');
-      const place = () => {
-        if (narrow.matches) content.before(toc);
-        else side.prepend(toc);
-        details.open = !narrow.matches;
-      };
-      watch(narrow, place);
-      place();
-    }
-    let active = -1;
-    function update() {
-      if (progress && content) {
-        const rect = content.getBoundingClientRect();
-        const ratio = (innerHeight - rect.top) / Math.max(1,rect.height);
-        progress.style.transform = `scaleX(${Math.max(0, Math.min(1,ratio))})`;
-      }
-      let current = -1;
-      headings.forEach((h,i) => { if (h.getBoundingClientRect().top <= 130) current = i; });
-      if (current === active) return;
-      links[active]?.removeAttribute('aria-current');
-      active = current;
-      links[active]?.setAttribute('aria-current','location');
-    }
-    if (progress || links.length) {
-      update();
-      addEventListener('scroll',update,{passive:true});
-      addEventListener('resize',update);
-      addEventListener('load',update);
-    }
     document.querySelectorAll('.network').forEach(group => {
       function load() {
         if (!group.open) return;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * 归档
+ * 目录
  *
  * @package custom
  */
@@ -16,7 +16,7 @@
 
     <div class="row">
         <div class="col-12 col-lg-8 list-sheet">
-            <h1 class="archive-title">文章归档</h1>
+            <h1 class="archive-title">文章目录</h1>
             <?php
             $this->widget('Widget_Contents_Post_Recent', 'pageSize=10000')->to($archives);
             $year = 0;

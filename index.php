@@ -19,7 +19,7 @@ $entrances = ['blog' => '技术', 'testing' => '测评', 'thinking' => '随想',
                 <circle class="orbit" cx="110" cy="110" r="106" stroke="currentColor" stroke-dasharray="3 6" stroke-width="1.5" fill="none"/>
                 <defs><path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/></defs>
                 <use href="#spark" x="23" y="47"/><use href="#spark" x="187" y="37" fill="#edb948"/>
-                <g transform="translate(181 184) rotate(26)" stroke="white" stroke-width="3" stroke-linejoin="round">
+                <g transform="translate(181 184) rotate(24)" fill="#39a975" stroke="white" stroke-width="5" paint-order="stroke" stroke-linejoin="round">
                     <?php foreach ([0,90,180,270] as $angle): ?><use href="#petal" transform="rotate(<?php echo $angle; ?>)"/><?php endforeach; ?>
                 </g>
             </svg>

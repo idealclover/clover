@@ -36,7 +36,7 @@
             <?php else : ?>
                 <article class="post">
                     <h2 class="post-title"><?php _e('没有找到内容'); ?></h2>
-                    <a href="<?php $this->options->index('articles.html'); ?>">浏览归档 →</a>
+                    <a href="<?php $this->options->index('articles.html'); ?>">浏览目录 →</a>
                 </article>
             <?php endif; ?>
             <?php $this->pageNav(_t('&laquo; 前一页'), _t('后一页 &raquo;')); ?>

@@ -18,7 +18,8 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="renderer" content="webkit">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php $this->archiveTitle(array(
+    <?php $directory = $this->is('page', 'articles'); ?>
+    <title><?php if ($directory) echo '文章目录 - '; else $this->archiveTitle(array(
                 'category' => _t('%s'),
                 'search'   => _t('包含关键字 %s 的文章'),
                 'tag'      => _t('标签 %s 下的文章'),
@@ -32,8 +33,8 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <meta name="twitter:creator" content="@idealclover" />
     <meta property="og:type" content="website">
     <meta property="og:url" content="<?php $this->permalink() ?>" />
-    <meta property="og:title" itemprop="name" content="<?php $this->archiveTitle('', ''); ?>" />
-    <meta property="og:image" itemprop="image" content="<?php $this->options->themeUrl('assets/favicon/android-chrome-192x192.png'); ?>">
+    <meta property="og:title" itemprop="name" content="<?php if ($directory) echo '文章目录'; else $this->archiveTitle('', ''); ?>" />
+    <meta property="og:image" itemprop="image" content="<?php $this->options->themeUrl('assets/favicon/android-chrome-192x192.png?v=3'); ?>">
     <?php if ($this->is('post')) : ?>
         <!-- <meta itemprop="image" content="<?php // echo Content::returnHeaderImgSrc($this, 'post', 0, true);
                                                 ?>"> -->
@@ -46,12 +47,12 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <meta name="apple-mobile-web-app-capable" content="no">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="idealclover">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php $this->options->themeUrl('assets/favicon/apple-touch-icon.png?v=2'); ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php $this->options->themeUrl('assets/favicon/apple-touch-icon.png?v=3'); ?>">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php $this->options->themeUrl('assets/favicon/favicon-32x32.png?v=2'); ?>">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php $this->options->themeUrl('assets/favicon/favicon-16x16.png?v=2'); ?>">
-    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php $this->options->themeUrl('assets/favicon/clover.svg'); ?>">
-    <link rel="mask-icon" href="<?php $this->options->themeUrl('assets/favicon/safari-pinned-tab.svg?v=2') ?>" color="#35ac76">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php $this->options->themeUrl('assets/favicon/favicon-32x32.png?v=3'); ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php $this->options->themeUrl('assets/favicon/favicon-16x16.png?v=3'); ?>">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php $this->options->themeUrl('assets/favicon/clover.svg?v=3'); ?>">
+    <link rel="mask-icon" href="<?php $this->options->themeUrl('assets/favicon/safari-pinned-tab.svg?v=3') ?>" color="#35ac76">
     <meta name="msapplication-TileColor" content="#f5f8f3">
     <meta name="theme-color" content="#f5f8f3">
     <link rel="manifest" href="https://idealclover.top/manifest.json">
@@ -91,7 +92,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     </script>
     <!-- 通过自有函数输出HTML头部信息 -->
     <?php $this->header(); ?>
-    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213.4'); ?>">
+    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213.6'); ?>">
 </head>
 
 <?php $portal = $this->getThemeFile() === 'index.php'; ?>
@@ -107,9 +108,9 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <header class="mast">
         <nav class="site-nav" aria-label="主导航">
             <a class="brand" href="<?php $this->options->siteUrl(); ?>">
-                <svg viewBox="-35 -35 70 70" width="32" height="32" aria-hidden="true">
-                    <path id="petal" d="M0 0C-6-3-25-18-14-29Q-8-35 0-29Q9-35 14-29C25-18 6-3 0 0"/>
-                    <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+                <svg viewBox="-38 -38 76 76" width="36" height="36" aria-hidden="true">
+                    <defs><path id="petal" d="M0 0C-5-3-23-15-18-26Q-14-36 0-30Q14-36 18-26C23-15 5-3 0 0"/></defs>
+                    <image href="<?php $this->options->themeUrl('assets/favicon/clover.svg?v=3'); ?>" x="-38" y="-38" width="76" height="76"/>
                 </svg>idealclover
             </a>
             <button type="button" class="menu-toggle" hidden aria-controls="sections" aria-expanded="false" aria-label="导航菜单">
@@ -117,7 +118,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
             </button>
             <div id="sections">
                 <a <?php if ($this->is('index')) echo 'aria-current="page"'; ?> href="<?php $this->options->siteUrl(); ?>">主页</a>
-                <a <?php if ($this->is('page','articles')) echo 'aria-current="page"'; ?> href="<?php $this->options->index('articles.html'); ?>">归档</a>
+                <a <?php if ($directory) echo 'aria-current="page"'; ?> href="<?php $this->options->index('articles.html'); ?>">目录</a>
                 <?php $category = $this->widget('Widget_Metas_Category_List');
                 while ($category->next()) : if ($category->levels === 0) : ?>
                     <a <?php if ($this->is('category',$category->slug)) echo 'aria-current="page"'; ?> href="<?php $category->permalink(); ?>"><?php $category->name(); ?></a>
@@ -128,6 +129,11 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
             </button>
+            <?php if (!$portal): ?>
+                <button class="sidebar-toggle" type="button" aria-label="收起侧栏" title="收起侧栏" aria-controls="blog-sidebar" aria-expanded="true" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16h3q3 0 3-3V7q0-3-3-3Z"/></svg>
+                </button>
+            <?php endif; ?>
         </nav>
         <?php if ($this->is('post')) : ?><div class="read-progress" aria-hidden="true"></div><?php endif; ?>
     </header>
@@ -137,7 +143,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         <button type="button" aria-label="关闭订阅提示">×</button>
     </aside>
     <?php endif; ?>
-    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213.4'); ?>"></script>
+    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213.5'); ?>"></script>
     <?php
     if ($this->is('single')) {
         $cid = $this->cid;

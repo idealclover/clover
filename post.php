@@ -16,8 +16,7 @@
                     <i class="fa fa-eye"></i> <?php $db = Typecho_Db::get();
                                                 echo ($db->fetchAll($db->select('views')->from('table.contents')->where('table.contents.cid = ?', $this->cid))[0]['views']);
                                                 _e(" 浏览") ?> |
-                    <i class="fa fa-thumbs-o-up"></i> <?php AnotherLike_Plugin::theLike($this->cid, false);
-                                                        _e(" 赞") ?> |
+                    <i class="fa fa-thumbs-o-up"></i> <span data-like-count="<?php echo (int)$this->cid; ?>"><?php AnotherLike_Plugin::theLike($this->cid, false); ?></span> 赞 |
                     <i class="fa fa-comments-o"></i> <?php $this->commentsNum(_t(' 0 条评论'), _t(' 1 条评论'), _t(' %d 条评论')); ?>
                     <!-- TODO: 输出点赞&浏览数-->
                     <?php if ($this->authorId == $this->user->uid) : ?>
@@ -62,6 +61,7 @@
                 <div class="post-content" itemprop="articleBody">
                     <?php $this->content(); ?>
                 </div>
+                <?php AnotherLike_Plugin::theLike($this->cid); ?>
                 <blockquote>
                     <p><?php _e('本文链接：'); ?><a style="text-decoration: underline" href="<?php $this->permalink(); ?>"><?php $this->permalink(); ?></a></p>
                     <p><?php _e('本作品由'); ?> <a style="text-decoration: underline" href="https://idealclover.top"><?php _e('idealclover'); ?> </a><?php _e('采用'); ?> <a style="text-decoration: underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><?php _e('知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议'); ?></a> <?php _e('进行许可,转载请注明出处。'); ?></p>
@@ -75,7 +75,6 @@
                 <li><?php _e('下一篇:');
                     $this->theNext('%s', _t('没有了')); ?></li>
             </ul>
-            <?php AnotherLike_Plugin::theLike($this->cid); ?>
             <?php $this->need('components/comments.php'); ?>
         </div><!-- end #main-->
         <?php $this->need('components/sidebar.php'); ?>

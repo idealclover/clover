@@ -37,6 +37,8 @@ hr,.modal-header,.modal-footer {border-color:var(--line)}
 .site-nav button,.identity button {border:0;background:none;padding:0;font:inherit}
 .site-nav button,.turn-up {width:44px;height:44px;justify-content:center;border-radius:50%;flex-shrink:0}
 .site-nav button svg {width:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.8}
+.sidebar-toggle[aria-expanded=true] rect {fill:var(--tint)}
+.sidebar-toggle[aria-expanded=true] path {fill:currentColor}
 @media(prefers-reduced-motion:no-preference){
   ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
   ::view-transition-new(root) {animation:theme-reveal .55s cubic-bezier(.32,0,.18,1) both}
@@ -48,7 +50,7 @@ hr,.modal-header,.modal-footer {border-color:var(--line)}
 .site-nav .menu-toggle,[data-theme=dark] #darkSwitch svg:first-child,[data-theme=light] #darkSwitch svg:last-child {display:none}
 .brand {font:1.6rem var(--round);gap:10px;margin-right:auto;letter-spacing:-.03em}
 .brand svg,.portrait svg {color:#35ac76;fill:currentColor}
-.brand svg {transform:rotate(23deg)}
+.brand svg {filter:drop-shadow(0 1px 2px #163c2c36)}
 #sections {gap:4px;flex-wrap:wrap;font-weight:550;font-size:.96rem}
 #sections a {padding:0 15px;line-height:44px;border-radius:13px;color:var(--muted)}
 #sections a:is(:hover,[aria-current]),.site-nav button:hover,.network a:hover {background:var(--tint);color:var(--accent);text-decoration:none}
@@ -164,11 +166,22 @@ body.es-modal-open {position:static;overflow:hidden}
 #wechat-mini img {display:block;margin:14px auto;width:min(100%,58vh);height:auto;border-radius:12px;background:white}
 #wechat-mini p {margin:0;font-size:.9rem;color:var(--muted)}
 @media(min-width:992px){
-  .sidebar {position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:thin}
+  .sidebar {position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar {display:none}
+  #main.container>.row.sidebar-closed {grid-template-columns:minmax(0,880px);justify-content:center}
+  .sidebar-closed>.sidebar {display:none}
+  #toc summary {position:sticky;top:0;background:var(--panel);z-index:1}
   .network .shield-item {min-height:36px}
 }
-#toc a {display:block;color:var(--muted);padding:9px 10px;margin:1px 0;font:500 .94rem/1.5 var(--ui);border-radius:9px}
-#toc .h3 {padding-left:26px;font-size:.88rem}
+.toc-row {display:flex;align-items:center;gap:4px}
+.toc-row button {display:grid;place-items:center;flex:none;width:36px;height:36px;background:none;border:0;border-radius:9px;color:var(--muted)}
+.toc-row button::after {content:'';width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.toc-row button[aria-expanded=true]::after {transform:rotate(45deg)}
+.toc-row button:hover {color:var(--accent);background:var(--tint)}
+#toc a {display:block;flex:1;color:var(--muted);padding:9px 10px;margin:1px 0;font:550 .94rem/1.5 var(--ui);border-radius:9px}
+#toc .toc-children {padding-left:16px}
+#toc .toc-children a {font-size:.88rem;font-weight:400;padding-block:7px}
+#toc .toc-row:has(+.toc-children [aria-current]) a {color:var(--accent)}
 #toc a:is([aria-current],:hover) {background:var(--tint);color:var(--accent);text-decoration:none}
 /* Prose and discussion */
 .post-content,.comment-content {overflow-wrap:anywhere}
@@ -235,7 +248,16 @@ body .OwO :is(.OwO-items,.OwO-item,.OwO-logo,.OwO-body,.OwO-bar),body .OwO .OwO-
 .booklist .row {grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 #main .booklist .linkcard,#main .linklist .linkcard {background:var(--paper);border:0;border-radius:14px;box-shadow:none}
 #main .booklist .linkcard {width:100%;margin:0}
-#main .booklist .linktitle a,#main .linklist .linkcard:hover {color:var(--accent)!important}
+#main .booklist .linktitle a {color:var(--accent)!important}
+#main .linklist {margin:16px 0;gap:10px}
+#main .linklist>a {display:block;max-width:100%;border-radius:14px}
+#main .linklist .linkcard {display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;font:500 .95rem/1.5 var(--ui);overflow-wrap:anywhere}
+#main .linklist .linkimg {flex:none;width:36px;height:36px;object-fit:cover;margin:0;border-radius:10px;transform:rotate(10deg)}
+#main .linklist a:is(:hover,:focus-visible) .linkimg {transform:rotate(0) scale(1.08)}
+#main .linklist a:is(:hover,:focus-visible) .linkcard {background:var(--tint);color:var(--accent)}
+#lostHeading .btn {border:0;background:transparent;box-shadow:none;outline:none;color:var(--muted)!important;-webkit-tap-highlight-color:transparent}
+#lostHeading .btn:is(:hover,:active,:focus-visible) {color:var(--accent)!important}
+#lostHeading .btn:focus-visible {text-decoration:underline;text-underline-offset:4px}
 #main.lost {width:min(92%,680px);padding:72px 18px;margin:12vh auto;text-align:center}
 .lost h1 {font:5rem var(--round);color:var(--accent)}
 .footer {padding:26px 0 30px;text-align:center;font-size:.85rem;line-height:1.9}
@@ -246,6 +268,9 @@ body .OwO :is(.OwO-items,.OwO-item,.OwO-logo,.OwO-body,.OwO-bar),body .OwO .OwO-
   .site-nav {min-height:64px;gap:6px;flex-wrap:wrap}
   .entrance .site-nav {min-height:72px}
   .site-nav .menu-toggle {display:flex;order:2}
+  .site-nav .sidebar-toggle {display:none}
+  .toc-row button {width:44px;height:44px}
+  #toc .toc-children a {padding-block:12px}
   #sections {order:3;flex-basis:100%;padding-bottom:10px}
   .menu-toggle:not([hidden])+#sections {position:absolute;top:100%;left:0;width:100%;background:var(--panel);box-shadow:var(--shade);padding:14px;display:grid;grid-template-columns:1fr 1fr;border-radius:18px}
   .menu-toggle[aria-expanded=false]:not([hidden])+#sections {display:none}
@@ -310,7 +335,11 @@ body .OwO :is(.OwO-items,.OwO-item,.OwO-logo,.OwO-body,.OwO-bar),body .OwO .OwO-
   .door:is(:hover,:focus-visible) .forest {transform:translateY(-6px)}
   .door:is(:hover,:focus-visible) .comet {animation:replay 1s both}
   .door:is(:hover,:focus-visible) .stems {transform-origin:bottom;transform:rotate(6deg)}
-  .brand:hover svg {transform:rotate(113deg)}
+  .brand:hover svg {transform:rotate(90deg)}
+  .linklist .linkcard {transition:transform .3s var(--ease),background-color .2s,color .2s,box-shadow .3s}
+  .linklist .linkimg {transition:transform .4s var(--ease)}
+  #main .linklist a:is(:hover,:focus-visible) .linkcard {transform:translateY(-3px);box-shadow:0 7px 14px #12332215}
+  .linklist a:active .linkcard {transform:scale(.98)}
   .portrait:hover .orbit {transform:rotate(52deg)}
   .portrait:hover img {transform:scale(1.03)}
   .about-link:hover span,.read-on:hover span {transform:translateX(4px)}
