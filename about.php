@@ -120,7 +120,10 @@
 </div><!-- end #main-->
 <?php $this->need('components/footer.php'); ?>
 <script>
-    $.getJSON("https://idealclover.cn/linkList.json", data => {
+    async function loadFriendLinks() {
+        const response = await fetch('https://idealclover.cn/linkList.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
         document.querySelectorAll('.linklist').forEach(list => {
             const { classify, status } = list.dataset;
             const groups = classify ? [data[classify]] : Object.values(data);
@@ -153,6 +156,12 @@
                 link.append(card);
                 list.append(link);
             }
+        });
+    }
+
+    loadFriendLinks().catch(() => {
+        document.querySelectorAll('.linklist').forEach(list => {
+            list.textContent = '友链加载失败，请刷新重试。';
         });
     });
 </script>
