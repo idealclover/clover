@@ -27,7 +27,9 @@
                     $year = $year_tmp;
                     $output .= '<time class="timeline-item timeline-item--year">' . $year . ' 年</time>';
                 }
-                $output .= '<article class="timeline-item"><time class="timeline-item__time">' . date('m-d ', $archives->created) . '</time><h2 class="timeline-item__title"><a class="timeline-item__link" href="' . $archives->permalink . '">' . $archives->title . '</a></h2></article>';
+                $output .= '<article class="timeline-item"><a class="timeline-item__link" href="' . $archives->permalink . '">'
+                    . '<time class="timeline-item__time" datetime="' . date('Y-m-d', $archives->created) . '">' . date('m-d', $archives->created) . '</time>'
+                    . '<h2 class="timeline-item__title">' . $archives->title . '</h2></a></article>';
             endwhile;
             $output .= '</section>';
             echo $output;

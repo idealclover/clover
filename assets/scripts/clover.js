@@ -24,14 +24,24 @@
     $('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--paper').trim();
   };
   apply(document.body.dataset.theme);
+  let mode = document.body.dataset.theme;
   theme.onclick = () => {
-    const mode = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-    apply(mode);
+    mode = mode === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('darkSwitch', mode); } catch (_) {}
+    if (motion.matches || !document.startViewTransition) return apply(mode);
+    const rect = theme.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty('--theme-origin', `${x}px ${y}px`);
+    root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`);
+    document.startViewTransition(() => apply(mode));
   };
   watch(system, () => {
     try { if (localStorage.getItem('darkSwitch')) return; } catch (_) {}
-    apply(system.matches ? 'dark' : 'light');
+    mode = system.matches ? 'dark' : 'light';
+    apply(mode);
   });
   menu.hidden = false;
   const open = () => menu.getAttribute('aria-expanded') === 'true';
@@ -68,10 +78,29 @@
   }
 
   function initReading() {
-    // ExSearch binds its own click handler before DOMContentLoaded. Keep a native fallback.
+    const code = $('#wechat-mini');
+    const trigger = $('[aria-controls="wechat-mini"]');
+    if (trigger && code?.showModal) {
+      trigger.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        code.showModal();
+      });
+      code.querySelector('button').onclick = () => code.close();
+      code.addEventListener('click', event => {
+        if (event.target !== code) return;
+        const rect = code.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) code.close();
+      });
+    }
     const search = $('.quick-search');
-    if (search && window.ExSearchConfig && $('.ins-search .ins-search-input')) {
-      $('.search-box').hidden = true;
+    const input = $('.ins-search .ins-search-input');
+    if (search && window.ExSearchConfig && input) {
+      input.setAttribute('aria-label','全文搜索');
+      input.placeholder = '搜索文章标题和正文';
+      $('.ins-search-container').setAttribute('role','dialog');
+      $('.ins-search-container').setAttribute('aria-label','搜博客');
       search.hidden = false;
     }
     const toc = $('#toc');
@@ -99,7 +128,7 @@
       const narrow = matchMedia('(max-width:991px)');
       const place = () => {
         if (narrow.matches) content.before(toc);
-        else side.append(toc);
+        else side.prepend(toc);
         details.open = !narrow.matches;
       };
       watch(narrow, place);
@@ -132,7 +161,10 @@
         group.querySelectorAll('[data-url]').forEach(link => {
           fetch(link.dataset.url).then(response => response.json()).then(data => {
             const count = link.dataset.query.split('.').slice(1).reduce((obj,key) => obj?.[key],data);
-            if (!data.failed && Number(count) > 0) link.querySelector('.shield-number').textContent = count;
+            if (data.failed || !Number.isSafeInteger(count) || count < 0) return;
+            const number = link.querySelector('.shield-number');
+            number.textContent = String(count);
+            number.removeAttribute('title');
           }).catch(() => {});
         });
       }

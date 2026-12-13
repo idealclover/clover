@@ -46,12 +46,13 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <meta name="apple-mobile-web-app-capable" content="no">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="idealclover">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php $this->options->themeUrl('assets/favicon/apple-touch-icon.png'); ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php $this->options->themeUrl('assets/favicon/apple-touch-icon.png?v=2'); ?>">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php $this->options->themeUrl('assets/favicon/favicon-32x32.png'); ?>">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php $this->options->themeUrl('assets/favicon/favicon-16x16.png'); ?>">
-    <link rel="mask-icon" href="<?php $this->options->themeUrl('assets/favicon/safari-pinned-tab.svg') ?>" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#00aba9">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php $this->options->themeUrl('assets/favicon/favicon-32x32.png?v=2'); ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php $this->options->themeUrl('assets/favicon/favicon-16x16.png?v=2'); ?>">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php $this->options->themeUrl('assets/favicon/clover.svg'); ?>">
+    <link rel="mask-icon" href="<?php $this->options->themeUrl('assets/favicon/safari-pinned-tab.svg?v=2') ?>" color="#35ac76">
+    <meta name="msapplication-TileColor" content="#f5f8f3">
     <meta name="theme-color" content="#f5f8f3">
     <link rel="manifest" href="https://idealclover.top/manifest.json">
 
@@ -90,7 +91,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     </script>
     <!-- 通过自有函数输出HTML头部信息 -->
     <?php $this->header(); ?>
-    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213'); ?>">
+    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213.4'); ?>">
 </head>
 
 <?php $portal = $this->getThemeFile() === 'index.php'; ?>
@@ -136,7 +137,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         <button type="button" aria-label="关闭订阅提示">×</button>
     </aside>
     <?php endif; ?>
-    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213'); ?>"></script>
+    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213.4'); ?>"></script>
     <?php
     if ($this->is('single')) {
         $cid = $this->cid;

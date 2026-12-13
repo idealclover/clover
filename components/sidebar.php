@@ -106,8 +106,7 @@ $subs = array(
         "href" => "https://listmonk.idealclover.cn/subscription/form",
         "color" => "#168de2",
         "icon" => '<svg t="1616322364939" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4702" width="20" height="20"><path d="M854.016 342.016l0-86.016-342.016 214.016-342.016-214.016 0 86.016 342.016 212.010667zM854.016 169.984q34.005333 0 59.008 25.984t25.002667 59.989333l0 512q0 34.005333-25.002667 59.989333t-59.008 25.984l-683.989333 0q-34.005333 0-59.008-25.984t-25.002667-59.989333l0-512q0-34.005333 25.002667-59.989333t59.008-25.984l683.989333 0z" p-id="4703" fill="#168de2"></path></svg>',
-        "url" => "https://mailchimp.idealclover.workers.dev",
-        "query" => "data.totalSubs"
+        "action" => "订阅"
     ),
     array(
         "id" => "rss",
@@ -129,56 +128,69 @@ $subs = array(
         "url" => "https://api.swo.moe/stats/telegram/idealcloverchannel",
         "query" => "data.count"
     ),
-)
+);
+// Last known public counts for offline rendering or unavailable providers.
+$counts = [
+    'zhihu' => 2916, 'bilibili' => 1756, 'github' => 902, 'jike' => 594,
+    'sspai' => 115, 'netease' => 87, 'steam' => 70, 'rss' => 92, 'telegram' => 183,
+];
+$renderLinks = static function ($links) use ($counts) {
+    foreach ($links as $i): ?>
+        <a class="shield-item" href="<?php echo htmlspecialchars($i['href']); ?>" rel="noreferrer"
+            <?php if (isset($i['url'])): ?>data-url="<?php echo htmlspecialchars($i['url']); ?>" data-query="<?php echo $i['query']; ?>"<?php endif; ?>>
+            <span class="network-icon" aria-hidden="true"><?php echo $i['icon']; ?></span>
+            <span><?php echo $i['name']; ?></span>
+            <?php if (isset($i['action'])): ?>
+                <span class="network-action"><?php echo $i['action']; ?></span>
+            <?php else: ?>
+                <span class="shield-number" title="<?php echo isset($counts[$i['id']]) ? '最近记录' : '暂无数据'; ?>"><?php echo $counts[$i['id']] ?? '—'; ?></span>
+            <?php endif; ?>
+        </a>
+    <?php endforeach;
+};
 ?>
 <aside class="col-12 col-lg-4 sidebar" aria-label="博客侧栏">
-    <form class="search-box" action="<?php $this->options->siteUrl(); ?>" method="get" role="search">
-        <input name="s" type="search" aria-label="搜索文章" placeholder="搜博客" required>
-        <button type="submit" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
-    </form>
-    <button type="button" class="quick-search search-form-input" hidden>搜博客 <i aria-hidden="true" class="fa fa-search"></i></button>
+    <button type="button" class="quick-search search-form-input" aria-haspopup="dialog" hidden>搜博客
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    </button>
     <section class="author-box">
-        <a href="<?php $this->options->index('about.html'); ?>" class="author-intro">
+        <a href="https://icl.moe/" class="author-intro" aria-label="翠翠 idealclover 的个人主页">
             <img src="<?php $this->options->themeUrl('assets/imgs/portrait.png'); ?>" width="58" height="58" alt="">
             <span><strong>翠翠 idealclover</strong>严肃活泼，热忱真诚</span>
         </a>
-        <div class="contact">
-            <?php foreach ([
-                'mail' => 'mailto:idealclover@163.com',
-                'QQ' => 'http://wpa.qq.com/msgrd?v=3&uin=1455169173&site=qq&menu=yes',
-                'telegram' => 'https://t.me/idealclover', 'twitter' => 'https://twitter.com/idealclover',
-                'weibo' => 'https://weibo.com/idealclover'
-            ] as $icon => $href): ?>
-            <a href="<?php echo htmlspecialchars($href); ?>" rel="noreferrer" target="_blank"><img alt="<?php echo ucfirst($icon); ?>" width="30" height="30" loading="lazy" src="<?php $this->options->themeUrl('assets/icons/' . $icon . '.png'); ?>"></a>
-            <?php endforeach; ?>
-        </div>
-        <details class="elsewhere">
-            <summary>关于我</summary>
-            <p>Product Manager @ByteDance<br>南京大学 2016 级本科生</p>
-            <a href="<?php $this->options->index('about.html'); ?>">了解更多 →</a>
+        <details class="network">
+            <summary>关注翠翠</summary>
+            <?php $renderLinks($info); ?>
+        </details>
+        <details class="network">
+            <summary>打赏支持</summary>
+            <a href="https://donate.idealclover.cn/" rel="noreferrer" target="_blank">
+                <span class="network-icon"><img src="<?php $this->options->themeUrl('assets/imgs/alipay-wechat.svg'); ?>" alt=""></span>
+                支付宝/微信
+            </a>
+            <a href="https://afdian.com/a/idealclover" rel="noreferrer" target="_blank">
+                <span class="network-icon"><img src="<?php $this->options->themeUrl('assets/imgs/afdian.svg'); ?>" alt=""></span>
+                爱发电
+            </a>
         </details>
     </section>
-    <?php foreach (['订阅博客' => $subs, '关注翠翠' => $info] as $label => $links): ?>
-        <details class="network" <?php if ($label === '订阅博客') echo 'open'; ?>>
-            <summary><?php echo $label; ?></summary>
-            <?php foreach ($links as $i): ?>
-            <a class="shield-item" href="<?php echo $i['href']; ?>" target="_blank" rel="noopener noreferrer" data-url="<?php echo htmlspecialchars($i['url']); ?>" data-query="<?php echo $i['query']; ?>">
-                <?php echo $i['icon'], $i['name']; ?><span class="shield-number"></span>
-            </a>
-            <?php endforeach; ?>
-        </details>
-    <?php endforeach; ?>
-    <details class="network">
-        <summary>支持我</summary>
-        <a href="https://donate.idealclover.cn" rel="noreferrer" target="_blank">捐赠网站</a>
-        <a href="https://afdian.net/@idealclover" rel="noreferrer" target="_blank">爱发电</a>
-        <a href="https://www.patreon.com/idealclover" rel="noreferrer" target="_blank">Patreon</a>
-    </details>
-    <details class="network">
-        <summary>关于博客</summary>
-        <p>基于 Typecho 博客框架<br>使用个人的 <a href="https://github.com/idealclover/clover" target="_blank" rel="noreferrer">clover 主题 <img alt="GitHub stars" loading="lazy" src="https://img.shields.io/github/stars/idealclover/clover.svg?style=social"></a></p>
-        <div id="webpushr-subscription-button" data-size="small" data-button-text="浏览器通知订阅(beta)" data-subscriber-count-text="位用户正在订阅中" data-background-color="#7b8a8b"></div>
-        <img alt="博客小程序" loading="lazy" src="https://image.idealclover.cn/blog/assets/qrcode.png">
+    <details class="network" open>
+        <summary>订阅博客</summary>
+        <?php $renderLinks($subs); ?>
+        <a class="shield-item" href="<?php $this->options->themeUrl('assets/imgs/wechat-mini.png'); ?>" aria-haspopup="dialog" aria-controls="wechat-mini">
+            <span class="network-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#07b85b"/><path d="M8 12a3 3 0 1 0 4 2.83V9.17a3 3 0 1 1 4 2.83" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span>微信小程序</span><span class="network-action">查看</span>
+        </a>
     </details>
     <nav id="toc" aria-label="文章目录" hidden></nav>
 </aside>
+<dialog id="wechat-mini" aria-labelledby="wechat-title">
+    <strong id="wechat-title">翠翠的个人空间</strong>
+    <button type="button" aria-label="关闭小程序码">
+        <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg>
+    </button>
+    <img src="<?php $this->options->themeUrl('assets/imgs/wechat-mini.png'); ?>" loading="lazy" width="944" height="944" alt="翠翠的个人空间微信小程序码">
+    <p>用微信扫一扫，或长按识别小程序码</p>
+</dialog>
