@@ -58,6 +58,59 @@ function loadLazyImages(container) {
 }
 loadLazyImages(document);
 
+function prepareArticleImages() {
+  const images = document.querySelectorAll('.post-content img[data-clover-image]');
+  if (!images.length) return;
+
+  const savingData = () => navigator.connection?.saveData || matchMedia('(prefers-reduced-data: reduce)').matches;
+  const visible = img => !img.closest('details:not([open]), .collapse:not(.show), [hidden], dialog:not([open])') && img.getClientRects().length;
+  const pending = [];
+  for (const img of images) {
+    if (img.complete || !visible(img)) continue;
+    const rect = img.getBoundingClientRect();
+    if (rect.top < innerHeight && rect.bottom > 0) {
+      img.fetchPriority = 'high';
+      img.loading = 'eager';
+    } else pending.push(img);
+  }
+  if (!pending.length || savingData()) return;
+
+  const nearby = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || savingData() || !visible(target)) continue;
+      nearby.unobserve(target);
+      if (target.complete) continue;
+      target.fetchPriority = 'high';
+      target.loading = 'eager';
+    }
+  }, {rootMargin: '500px'}) : null;
+  pending.forEach(img => nearby?.observe(img));
+
+  let index = 0;
+  function next() {
+    if (savingData()) return;
+    while (index < pending.length) {
+      const img = pending[index++];
+      if (img.complete || img.loading === 'eager' || !visible(img)) continue;
+      img.fetchPriority = img.getBoundingClientRect().top < innerHeight + 500 ? 'high' : 'low';
+      img.loading = 'eager';
+      const done = () => {
+        nearby?.unobserve(img);
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', done);
+        setTimeout(next, 150);
+      };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+      break;
+    }
+  }
+  window.addEventListener('load', () => {
+    setTimeout(() => { next(); next(); }, 200);
+  }, {once: true});
+}
+prepareArticleImages();
+
 const picker = document.querySelector('.OwO');
 const textarea = document.querySelector('.OwO-textarea');
 if (picker && textarea && picker.querySelector('button')) {

@@ -38,7 +38,7 @@ function threadedComments($comments, $options)
     $commentLevelClass = $comments->levels > 0 ? ' comment-child' : ' comment-parent';
 ?>
     <li class="moment" id="<?php $comments->theId(); ?>">
-        <?php $comments->gravatar('45', $default = Helper::options()->themeUrl . '/assets/imgs/default.jpg'); ?>
+        <?php cloverCommentAvatar($comments, Helper::options()->themeUrl . '/assets/imgs/default.jpg'); ?>
         <div class="moment-meta">
             <span class="moment-author"><?php $comments->author(); ?></span>
             <time class="moment-time"><?php $comments->date('y.m.d H:i'); ?></time>
@@ -156,7 +156,7 @@ function threadedComments($comments, $options)
                         <ol class="comment-list">
                             <?php foreach ($feeds as $feed) : ?>
                                 <li class="moment" id="<?php $comments->theId(); ?>">
-                                    <img class="avatar" src="https://gravatar.loli.net/avatar/a95161b3602abef9f540e7fc6c8cb53a?s=45" alt="clover" width="45" height="45">
+                                    <img class="avatar" loading="lazy" src="https://gravatar.loli.net/avatar/a95161b3602abef9f540e7fc6c8cb53a?s=45" alt="clover" width="45" height="45">
                                     <div class="moment-meta">
                                         <span class="moment-author">idealclover</span>
                                         <time class="moment-time"><?php echo (date('y.m.d H:i', strtotime($feed['date']))); ?></time>

@@ -47,6 +47,13 @@ function themeInit($archive)
     }
 }
 
+function cloverCommentAvatar($comments, $default)
+{
+    ob_start();
+    $comments->gravatar(45, $default);
+    echo preg_replace('~<img\b(?![^>]*\sloading\s*=)~i', '<img loading="lazy"', ob_get_clean());
+}
+
 function cloverArticleImages($html)
 {
     return preg_replace_callback('~<(script|style|pre|code|picture|noscript)\b[^>]*>.*?</\1>(*SKIP)(*F)|<!--.*?-->(*SKIP)(*F)|<img\b(?:"[^"]*"|\'[^\']*\'|[^\'">])*>~is', function ($match) {
@@ -54,7 +61,7 @@ function cloverArticleImages($html)
         if (!preg_match('~\ssrc\s*=\s*(["\'])(.*?)\1~i', $tag, $src)
             || preg_match('~\s(?:srcset|data-src|loading|sizes)\s*=|\stype=["\']memo["\']~i', $tag)) return $tag;
 
-        $attrs = ' loading="lazy"';
+        $attrs = ' loading="lazy" data-clover-image';
         if (!preg_match('~\sdecoding\s*=~i', $tag)) $attrs .= ' decoding="async"';
         if (preg_match('~^https://(cdn|image)\.idealclover\.cn/blog/([^\s"\'<>?#,]+\.(?:png|jpe?g))$~iD', $src[2], $url)) {
             static $sizes;

@@ -47,7 +47,7 @@ $info = array(
         "id" => "xiaohongshu",
         "name" => "小红书",
         "href" => "https://www.xiaohongshu.com/user/profile/62150e8a0000000010009794",
-        "icon" => '<img alt="" src="' . $this->options->themeUrl . '/assets/imgs/xiaohongshu.svg">',
+        "icon" => '<img loading="lazy" alt="" src="' . $this->options->themeUrl . '/assets/imgs/xiaohongshu.svg">',
     ),
     array(
         "id" => "sspai",
@@ -159,11 +159,11 @@ $renderLinks = static function ($links) use ($counts) {
         <details class="network">
             <summary>打赏支持</summary>
             <a href="https://donate.idealclover.cn/" rel="noreferrer" target="_blank">
-                <span class="network-icon"><img src="<?php $this->options->themeUrl('assets/imgs/alipay-wechat.svg'); ?>" alt=""></span>
+                <span class="network-icon"><img loading="lazy" src="<?php $this->options->themeUrl('assets/imgs/alipay-wechat.svg'); ?>" alt=""></span>
                 支付宝/微信
             </a>
             <a href="https://afdian.com/a/idealclover" rel="noreferrer" target="_blank">
-                <span class="network-icon"><img src="<?php $this->options->themeUrl('assets/imgs/afdian.svg'); ?>" alt=""></span>
+                <span class="network-icon"><img loading="lazy" src="<?php $this->options->themeUrl('assets/imgs/afdian.svg'); ?>" alt=""></span>
                 爱发电
             </a>
         </details>

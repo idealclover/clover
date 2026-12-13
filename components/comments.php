@@ -17,7 +17,7 @@
     ?>
 
     <li id="<?php $comments->theId(); ?>">
-        <?php $comments->gravatar('45', $default = "https://image.idealclover.cn/blog/assets/default.jpg"); ?>
+        <?php cloverCommentAvatar($comments, 'https://image.idealclover.cn/blog/assets/default.jpg'); ?>
         <div class="comment-meta">
             <span class="comment-author"><?php $comments->author(); ?></span>
             <time class="comment-time"><?php $comments->date('y.m.d'); ?></time>

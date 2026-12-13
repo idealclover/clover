@@ -82,7 +82,7 @@
 <script crossorigin="anonymous" integrity="sha512-PIisRT8mFfdxx99gMs7WAY5Gp+CtjYYxKvF93w8yWAvX548UBNADHu7Qkavgr6yRG+asocqfuk5crjNd5z9s6Q==" src="https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js"></script>
 <?php endif; ?>
 
-<script src="<?php $this->options->themeUrl('assets/scripts/main.js?v=261213.7'); ?>"></script>
+<script src="<?php $this->options->themeUrl('assets/scripts/main.js?v=261213.8'); ?>"></script>
 <?php endif; ?>
 <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
