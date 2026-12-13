@@ -64,7 +64,7 @@ function threadedComments($comments, $options)
                 </section>
                 <hr />
                 <div class="post-content" itemprop="articleBody">
-                    <?php $this->content(); ?>
+                    <?php echo cloverArticleImages($this->content); ?>
                 </div>
             </article>
             <?php $this->comments()->to($comments); ?>
@@ -97,7 +97,7 @@ function threadedComments($comments, $options)
                                 <div class="col-12">
                                     <textarea rows="3" id="comment-area" name="text" class="form-control OwO-textarea" id="textarea" placeholder="<?php if ($this->user->hasLogin()) _e('嘿ww开心点好吗~>v<');
                                                                                                                                                     else _e('您的留言将会悄悄发送给翠翠，而不会在本页面展示'); ?>" required=""><?php $this->remember('text'); ?></textarea>
-                                    <div class="OwO"></div>
+                                    <div class="OwO"><button type="button" class="OwO-logo">OωO表情</button></div>
                                     <button type="submit" class="btn btn-dark"><?php _e('写好了~'); ?></button>
                                     <span class="cancel-comment-reply col-12">
                                         <?php $comments->cancelReply("取消留言"); ?>
@@ -171,18 +171,4 @@ function threadedComments($comments, $options)
         <?php $this->need('components/sidebar.php'); ?>
     </div>
 </div><!-- end #main-->
-<!-- <script src="https://cdn.jsdelivr.net/npm/owo@1.0.2/dist/OwO.min.js"></script> -->
-<script src="<?php $this->options->themeUrl('libs/OwO/OwO.min.js'); ?>"></script>
-<script>
-    var OwO_demo = new OwO({
-        logo: 'OωO表情',
-        container: document.getElementsByClassName('OwO')[0],
-        target: document.getElementsByClassName('OwO-textarea')[0],
-        api: 'https://image.idealclover.cn/blog/assets/OwO/OwO.json',
-        // api: '<?php $this->options->themeUrl('libs/OwO/OwO.json'); ?>',
-        position: 'down',
-        width: '100%',
-        maxHeight: '250px'
-    });
-</script>
 <?php $this->need('components/footer.php'); ?>

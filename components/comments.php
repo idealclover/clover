@@ -61,7 +61,7 @@
                     <?php endif; ?>
                     <div class="col-12">
                         <textarea rows="3" id="comment-area" name="text" class="form-control OwO-textarea" aria-label="评论内容" placeholder="<?php _e('快来评论吧 (*≧ω≦)ﾉ'); ?>" required=""><?php $this->remember('text'); ?></textarea>
-                        <div class="OwO"></div>
+                        <div class="OwO"><button type="button" class="OwO-logo">OωO表情</button></div>
                         <button type="submit" class="btn btn-dark"><?php _e('写好了~'); ?></button>
                         <span class="cancel-comment-reply col-12">
                             <?php $comments->cancelReply(); ?>
@@ -76,16 +76,3 @@
         <?php $comments->pageNav(_t('&laquo; 前一页'), _t('后一页 &raquo;')); ?>
     <?php endif; ?>
 </section>
-<script src="<?php $this->options->themeUrl('libs/OwO/OwO.min.js'); ?>"></script>
-<script>
-    if (document.querySelector('.OwO') && window.OwO) new OwO({
-        logo: 'OωO表情',
-        container: document.getElementsByClassName('OwO')[0],
-        target: document.getElementsByClassName('OwO-textarea')[0],
-        api: 'https://image.idealclover.cn/blog/assets/OwO/OwO.json',
-        // api: '<?php $this->options->themeUrl('libs/OwO/OwO.json'); ?>',
-        position: 'down',
-        width: '100%',
-        maxHeight: '250px'
-    });
-</script>

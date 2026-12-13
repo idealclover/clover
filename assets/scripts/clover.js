@@ -218,15 +218,6 @@
             event.clientY < rect.top || event.clientY > rect.bottom) code.close();
       });
     }
-    const search = $('.quick-search');
-    const input = $('.ins-search .ins-search-input');
-    if (search && window.ExSearchConfig && input) {
-      input.setAttribute('aria-label','全文搜索');
-      input.placeholder = '搜索文章标题和正文';
-      $('.ins-search-container').setAttribute('role','dialog');
-      $('.ins-search-container').setAttribute('aria-label','搜博客');
-      search.hidden = false;
-    }
     initSidebar($('.sidebar'));
     document.querySelectorAll('.post-content a[href="https://idealclover.top/feed"],.post-content a[href="/feed"]').forEach(link => {
       link.target = '_blank';
@@ -251,6 +242,21 @@
     });
   }
   document.addEventListener('DOMContentLoaded', () => {
+    const search = $('.search-toggle');
+    const input = $('.ins-search .ins-search-input');
+    if (search && window.ExSearchConfig && input) {
+      input.setAttribute('aria-label', '全文搜索');
+      input.placeholder = '搜索文章标题和正文';
+      $('.ins-search-container').setAttribute('role', 'dialog');
+      $('.ins-search-container').setAttribute('aria-label', '搜索');
+      // ExSearch listens to focus as well as click. Only forward explicit activation.
+      const trigger = document.createElement('span');
+      trigger.className = 'search-form-input';
+      trigger.hidden = true;
+      document.body.append(trigger);
+      search.onclick = () => trigger.click();
+      search.hidden = false;
+    }
     const back = $('.turn-up');
     const showBack = () => back?.classList.toggle('active', scrollY > innerHeight / 2);
     showBack();

@@ -46,3 +46,74 @@ function themeInit($archive)
         $archive->content = createCatalog($archive->content);
     }
 }
+
+function cloverArticleImages($html)
+{
+    return preg_replace_callback('~<(script|style|pre|code|picture|noscript)\b[^>]*>.*?</\1>(*SKIP)(*F)|<!--.*?-->(*SKIP)(*F)|<img\b(?:"[^"]*"|\'[^\']*\'|[^\'">])*>~is', function ($match) {
+        $tag = $match[0];
+        if (!preg_match('~\ssrc\s*=\s*(["\'])(.*?)\1~i', $tag, $src)
+            || preg_match('~\s(?:srcset|data-src|loading|sizes)\s*=|\stype=["\']memo["\']~i', $tag)) return $tag;
+
+        $attrs = ' loading="lazy"';
+        if (!preg_match('~\sdecoding\s*=~i', $tag)) $attrs .= ' decoding="async"';
+        if (preg_match('~^https://(cdn|image)\.idealclover\.cn/blog/([^\s"\'<>?#,]+\.(?:png|jpe?g))$~iD', $src[2], $url)) {
+            static $sizes;
+            if ($sizes === null) $sizes = json_decode(file_get_contents(__DIR__ . '/assets/image-sizes.json'), true);
+            $size = $sizes[rawurldecode($url[2])] ?? null;
+            if ($size && !preg_match('~\s(?:width|height)\s*=~i', $tag)) {
+                $attrs .= ' width="' . $size[0] . '" height="' . $size[1] . '"';
+                if (!preg_match('~\sstyle\s*=~i', $tag)) {
+                    $attrs .= ' style="--image-ratio:' . $size[0] . '/' . $size[1] . '"';
+                }
+            }
+            $base = 'https://' . $url[1] . '.idealclover.cn/blog/' . $url[2];
+            $max = min($size[0] ?? 1600, 1600);
+            $sources = [];
+            foreach ([400, 640, 800, 1120, 1600] as $width) {
+                $width = min($width, $max);
+                $sources[] = $base . '?imageMogr2/thumbnail/' . $width . 'x/format/webp ' . $width . 'w';
+                if ($width === $max) break;
+            }
+            $attrs .= ' sizes="auto, (max-width: 740px) 82vw, 728px" srcset="' . implode(', ', $sources) . '" data-clover-preview';
+        }
+        return '<img' . $attrs . substr($tag, 4);
+    }, $html);
+}
+
+function cloverAssets($archive)
+{
+    $file = $archive->getThemeFile();
+    $body = in_array($file, ['post.php', 'page.php', 'about.php', 'cross.php'], true);
+    $html = $body ? $archive->content : '';
+    if ($file === 'archive.php') {
+        foreach ($archive->stack as $row) {
+            $html .= explode('<!--more-->', $row['text'], 2)[0];
+        }
+    }
+    return [
+        'code' => (bool) preg_match('~<pre\b[^>]*>\s*<code\b|^\h*(```|\~\~\~)~im', $html),
+        'gallery' => ($body && preg_match('~<img\b|data-fancybox~i', $html)) || $file === 'cross.php',
+        'Meting_Plugin' => (bool) preg_match('~<meting-js\b|\[Meting\b|class=["\'][^"\']*\baplayer\b~i', $html),
+        'DoubanBoard_Plugin' => (bool) preg_match('~\bdouban(?:board-list|-single|-book-list|-movie-list)\b~i', $html),
+        'UnderlineComment_Plugin' => $body && $file !== 'cross.php',
+        'AnotherLike_Plugin' => in_array($file, ['post.php', 'page.php', 'about.php', 'bilibili.php'], true),
+    ];
+}
+
+function cloverRenderHook($archive, $hook, $assets)
+{
+    $plugins = Typecho_Plugin::export();
+    $key = 'Widget_Archive:' . $hook;
+    $filtered = $plugins;
+    foreach ($plugins['handles'][$key] ?? [] as $weight => $callback) {
+        if (is_array($callback) && is_string($callback[0]) && ($assets[$callback[0]] ?? true) === false) {
+            unset($filtered['handles'][$key][$weight]);
+        }
+    }
+    Typecho_Plugin::init($filtered);
+    try {
+        $archive->$hook();
+    } finally {
+        Typecho_Plugin::init($plugins);
+    }
+}

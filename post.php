@@ -59,7 +59,7 @@
                 }
                 ?>
                 <div class="post-content" itemprop="articleBody">
-                    <?php $this->content(); ?>
+                    <?php echo cloverArticleImages($this->content); ?>
                 </div>
                 <?php AnotherLike_Plugin::theLike($this->cid); ?>
                 <blockquote>

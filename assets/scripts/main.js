@@ -1,5 +1,4 @@
 if (window.pangu) pangu.spacingElementById('main');
-if (window.LazyLoad) window.lazyLoadInstance = new LazyLoad();
 if (window.jQuery && jQuery.fn.popover) jQuery('[data-toggle="popover"]').popover();
 
 // Keep the original code as the clipboard source, independent of line numbers.
@@ -42,11 +41,58 @@ if (window.ClipboardJS) {
 }
 
 if (window.jQuery && jQuery.fn.fancybox) {
-  jQuery('p img').each(function () {
-    if (this.closest('a') || this.getAttribute('type') === 'memo') return;
-    const src = this.dataset.src || this.currentSrc || this.src;
+  jQuery('p img, .post-content img[data-clover-preview]').each(function () {
+    if (this.closest('a, picture') || this.getAttribute('type') === 'memo') return;
+    const src = this.dataset.src || this.src;
     if (!src) return;
     jQuery(this).wrap(jQuery('<a>', { href: src, 'data-fancybox': 'fancybox', 'data-caption': jQuery('<span>').text(this.alt).html() }));
   });
   jQuery('[data-fancybox]').fancybox();
+}
+
+function loadLazyImages(container) {
+  container.querySelectorAll('img.lazy[data-src]:not([src])').forEach(img => {
+    img.loading = 'lazy';
+    img.src = img.dataset.src;
+  });
+}
+loadLazyImages(document);
+
+const picker = document.querySelector('.OwO');
+const textarea = document.querySelector('.OwO-textarea');
+if (picker && textarea && picker.querySelector('button')) {
+  const base = new URL('../../libs/OwO/', document.currentScript.src);
+  const button = picker.querySelector('button');
+  let loading = false;
+  let open = false;
+  function loadPicker() {
+    if (loading) return;
+    loading = true;
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = new URL('OwO.min.css', base);
+    const script = document.createElement('script');
+    script.src = new URL('OwO.min.js', base);
+    script.onerror = () => {
+      loading = false;
+      style.remove();
+      script.remove();
+    };
+    script.onload = () => {
+      const ready = new MutationObserver(() => {
+        ready.disconnect();
+        loadLazyImages(picker);
+        if (open) picker.querySelector('.OwO-logo').click();
+      });
+      ready.observe(picker, {childList: true});
+      new OwO({
+        logo: 'OωO表情', container: picker, target: textarea,
+        api: new URL('OwO.json', base).href,
+        position: 'down', width: '100%', maxHeight: '250px'
+      });
+    };
+    document.head.append(style, script);
+  }
+  textarea.addEventListener('focus', loadPicker);
+  button.addEventListener('click', () => { open = true; loadPicker(); });
 }

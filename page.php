@@ -45,7 +45,7 @@
                 </section>
                 <hr />
                 <div class="post-content" itemprop="articleBody">
-                    <?php $this->content(); ?>
+                    <?php echo cloverArticleImages($this->content); ?>
                 </div>
             </article>
             <?php AnotherLike_Plugin::theLike($this->cid); ?>

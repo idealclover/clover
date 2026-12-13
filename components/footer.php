@@ -60,7 +60,7 @@
     <div id="span_dt_dt"></div>
 </footer>
 
-<?php $this->footer(); ?>
+<?php $assets = cloverAssets($this); cloverRenderHook($this, 'footer', $assets); ?>
 
 <?php if ($this->getThemeFile() === 'index.php') : ?>
     <script src="<?php $this->options->themeUrl('assets/scripts/fuckweixin.js'); ?>"></script>
@@ -69,15 +69,20 @@
 <?php if (!$this->user->hasLogin()) : ?>
     <script src="<?php $this->options->themeUrl('assets/scripts/copyright.js'); ?>"></script>
 <?php endif; ?>
-<script crossorigin="anonymous" integrity="sha512-lVcnjCLGjJTaZU55wD7H3f8SJVi6VV5cQRcmGuYcyIY607N/rzZGEl90lNgsiEhKygATryG/i6e5u2moDFs5kQ==" src="https://lib.baomitu.com/vanilla-lazyload/17.3.1/lazyload.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" src="https://lib.baomitu.com/popper.js/1.16.1/umd/popper.min.js"></script>
 <script crossorigin="anonymous" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" src="https://lib.baomitu.com/twitter-bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<?php if ($assets['gallery']) : ?>
 <script crossorigin="anonymous" integrity="sha384-Zm+UU4tdcfAm29vg+MTbfu//q5B/lInMbMCr4T8c9rQFyOv6PlfQYpB5wItcXWe7" src="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+<?php endif; ?>
+<?php if ($assets['code']) : ?>
 <script crossorigin="anonymous" integrity="sha512-tL84mD+FR70jI7X8vYj5AfRqe0EifOaFUapjt1KvDaPLHgTlUZ2gQL/Tzvvn8HXuQm9oHYShJpNFdyJmH2yHrw==" src="https://lib.baomitu.com/highlight.js/10.7.3/highlight.min.js"></script>
+<?php endif; ?>
 <script crossorigin="anonymous" integrity="sha384-HeUHqi0nVsPUm/E0ss7OfnIV/yD96JWB8ehZvUuoVax9DpNHL17jj9pdfXHzqDxm" src="https://lib.baomitu.com/pangu/4.0.7/pangu.min.js"></script>
+<?php if ($assets['code']) : ?>
 <script crossorigin="anonymous" integrity="sha512-PIisRT8mFfdxx99gMs7WAY5Gp+CtjYYxKvF93w8yWAvX548UBNADHu7Qkavgr6yRG+asocqfuk5crjNd5z9s6Q==" src="https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js"></script>
+<?php endif; ?>
 
-<script src="<?php $this->options->themeUrl('assets/scripts/main.js?v=261213'); ?>"></script>
+<script src="<?php $this->options->themeUrl('assets/scripts/main.js?v=261213.7'); ?>"></script>
 <?php endif; ?>
 <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

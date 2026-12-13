@@ -18,7 +18,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="renderer" content="webkit">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php $directory = $this->is('page', 'articles'); ?>
+    <?php $directory = $this->is('page', 'articles'); $assets = cloverAssets($this); ?>
     <title><?php if ($directory) echo '文章目录 - '; else $this->archiveTitle(array(
                 'category' => _t('%s'),
                 'search'   => _t('包含关键字 %s 的文章'),
@@ -60,12 +60,25 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     <link crossorigin="anonymous" integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ" href="https://lib.baomitu.com/normalize/8.0.1/normalize.min.css" rel="stylesheet">
     <link crossorigin="anonymous" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" href="https://lib.baomitu.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link crossorigin="anonymous" integrity="sha512-5bGVgbI2xuyCes5Q7colxgLChuX/2lidwyC6zFo0Fu7Nb46xf55YcMwojQel2JBxaJoa3w0d14dKek6TbGROfQ==" href="https://lib.baomitu.com/bootswatch/4.6.0/flatly/bootstrap.min.css" rel="stylesheet">
+    <?php if ($assets['gallery']) : ?>
     <link crossorigin="anonymous" integrity="sha384-Q8BgkilbsFGYNNiDqJm69hvDS7NCJWOodvfK/cwTyQD4VQA0qKzuPpvqNER1UC0F" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+    <?php endif; ?>
+    <?php if ($assets['code']) : ?>
     <link crossorigin="anonymous" integrity="sha512-UPcL+5Ec/OV1+OGGgpK9ZS1NLz/sXczHAYUkSaSMQjgIYufontU+rYGAkK9B//Oze4cFTLfLnzNtsI+cG2FwjQ==" href="https://lib.baomitu.com/highlight.js/10.7.3/styles/dracula.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="<?php $this->options->themeUrl('libs/OwO/OwO.min.css'); ?>">
+    <?php endif; ?>
     <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/main.min.css?version=25010701'); ?>">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php $this->options->themeUrl('assets/styles/clover.woff2'); ?>">
     <script crossorigin="anonymous" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js"></script>
+    <?php if ($assets['gallery']) : ?>
+    <script>
+        document.addEventListener('error', event => {
+            const img = event.target;
+            if (!img.matches?.('img[data-clover-preview][srcset]')) return;
+            img.removeAttribute('srcset');
+            img.removeAttribute('sizes');
+        }, true);
+    </script>
+    <?php endif; ?>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-112910356-3"></script>
     <script>
@@ -91,8 +104,8 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         heap.load("852527073");
     </script>
     <!-- 通过自有函数输出HTML头部信息 -->
-    <?php $this->header(); ?>
-    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213.6'); ?>">
+    <?php cloverRenderHook($this, 'header', $assets); ?>
+    <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/styles/clover.css?v=261213.7'); ?>">
 </head>
 
 <?php $portal = $this->getThemeFile() === 'index.php'; ?>
@@ -125,6 +138,9 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
                 <?php endif; endwhile; ?>
                 <a <?php if ($this->is('page','about')) echo 'aria-current="page"'; ?> href="<?php $this->options->index('about.html'); ?>">关于</a>
             </div>
+            <button class="search-toggle" type="button" aria-label="搜索" title="搜索" aria-haspopup="dialog" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            </button>
             <button id="darkSwitch" type="button" aria-label="深色模式" title="切换明暗模式" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
@@ -143,7 +159,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         <button type="button" aria-label="关闭订阅提示">×</button>
     </aside>
     <?php endif; ?>
-    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213.5'); ?>"></script>
+    <script src="<?php $this->options->themeUrl('assets/scripts/clover.js?v=261213.7'); ?>"></script>
     <?php
     if ($this->is('single')) {
         $cid = $this->cid;

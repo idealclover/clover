@@ -147,9 +147,6 @@ $renderLinks = static function ($links) use ($counts) {
 };
 ?>
 <aside id="blog-sidebar" class="col-12 col-lg-4 sidebar" aria-label="博客侧栏">
-    <button type="button" class="quick-search search-form-input" aria-haspopup="dialog" hidden>搜博客
-        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-    </button>
     <section class="author-box">
         <a href="https://icl.moe/" class="author-intro" aria-label="翠翠 idealclover 的个人主页">
             <img src="<?php $this->options->themeUrl('assets/imgs/portrait.png'); ?>" width="58" height="58" alt="">
